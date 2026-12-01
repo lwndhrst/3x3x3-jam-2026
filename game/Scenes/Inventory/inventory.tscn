@@ -1,5 +1,20 @@
 [gd_scene format=3 uid="uid://b37d6nibdl8it"]
 
+[ext_resource type="Script" uid="uid://cwgi7l77d86gy" path="res://Scenes/Inventory/inventory.gd" id="1_lfv3a"]
+[ext_resource type="Texture2D" uid="uid://bctebn80lht81" path="res://Scenes/Inventory/grid.png" id="2_de3ro"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ofg4"]
+size = Vector2(254, 254)
+
 [node name="Inventory" type="Node2D" unique_id=2058924640]
+script = ExtResource("1_lfv3a")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=862594010]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1162455839]
+shape = SubResource("RectangleShape2D_2ofg4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1047456471]
+texture = ExtResource("2_de3ro")
+
+[node name="Items" type="Node" parent="." unique_id=1925097816]

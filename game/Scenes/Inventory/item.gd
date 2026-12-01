@@ -1,22 +1,28 @@
 extends Node2D
 
-signal drag_signal
+
+signal drag_signal(node: Node2D)
+
 
 var dragging = false
 
-func _ready() -> void:
-	drag_signal.connect(_on_drag)
 
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if dragging:
 		self.position = get_viewport().get_mouse_position()
 
-func _on_drag():
-	dragging = !dragging
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			emit_signal("drag_signal")
+			dragging = true
+			emit_signal("drag_signal", self)
 		elif event.button_index == MOUSE_BUTTON_LEFT and !event.pressed:
-			emit_signal("drag_signal")
+			dragging = false
+			emit_signal("drag_signal", self)
