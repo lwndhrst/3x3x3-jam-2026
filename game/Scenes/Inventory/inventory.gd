@@ -74,11 +74,7 @@ func _ready() -> void:
 	var item3_coords = Vector2(2, 2)
 	item3.global_position = item3_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
 	grid_occupation[_coords_to_array_index(item3_coords)] = true
-	
-	var item4 = _add_item()
-	var item4_coords = Vector2(3, 3)
-	item4.global_position = item4_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
-	grid_occupation[_coords_to_array_index(item4_coords)] = true
+
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

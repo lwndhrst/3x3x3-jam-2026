@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqnhp205ucy13"
-path="res://.godot/imported/item.png-aa19b7900415e1b69577dba04742b0bf.ctex"
+uid="uid://dlk3pleiljx5b"
+path="res://.godot/imported/placeholder_1x1.png-d84c1af4d0ae427e44351204a754236a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Inventory/item.png"
-dest_files=["res://.godot/imported/item.png-aa19b7900415e1b69577dba04742b0bf.ctex"]
+source_file="res://Sprites/Inventory/Items/placeholder_1x1.png"
+dest_files=["res://.godot/imported/placeholder_1x1.png-d84c1af4d0ae427e44351204a754236a.ctex"]
 
 [params]
 

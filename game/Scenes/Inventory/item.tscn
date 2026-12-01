@@ -1,10 +1,6 @@
 [gd_scene format=3 uid="uid://dqgvcr46u44ur"]
 
 [ext_resource type="Script" uid="uid://bmuqle4wy3irc" path="res://Scenes/Inventory/item.gd" id="1_crsnp"]
-[ext_resource type="Texture2D" uid="uid://cqnhp205ucy13" path="res://Scenes/Inventory/item.png" id="2_crsnp"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wkg2w"]
-size = Vector2(28, 28)
 
 [node name="Item" type="Node2D" unique_id=2092680153]
 script = ExtResource("1_crsnp")
@@ -12,9 +8,7 @@ script = ExtResource("1_crsnp")
 [node name="Area2D" type="Area2D" parent="." unique_id=1444097294]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1051470857]
-shape = SubResource("RectangleShape2D_wkg2w")
 
 [node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1229195129]
-texture = ExtResource("2_crsnp")
 
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
