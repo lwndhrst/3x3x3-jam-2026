@@ -15,7 +15,7 @@
 [node name="UI" type="Node" parent="." unique_id=1736087450]
 
 [node name="Inventory" parent="UI" unique_id=2058924640 instance=ExtResource("1_gka8t")]
-position = Vector2(128, 128)
+position = Vector2(256, 256)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=925802993]
 

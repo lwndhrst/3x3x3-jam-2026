@@ -7,6 +7,7 @@ extends Node2D
 const ITEM = preload("uid://dqgvcr46u44ur")
 const GRID_SIZE = Vector2i(8, 8)
 const CELL_SIZE = Vector2(32, 32)
+const GRID_OFFSET = 0.5 * Vector2(GRID_SIZE) * CELL_SIZE
 const CELL_OFFSET = 0.5 * CELL_SIZE
 
 
@@ -80,20 +81,26 @@ func _ready() -> void:
 	grid_occupation[_coords_to_array_index(item4_coords)] = true
 
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
 
 
-func _on_drag(item: Node2D) -> void:	
+func _on_drag(item: Node2D) -> void:
+	# TODO: multi-cell items
+	
 	# snap to grid on drag finish
 	if !item.dragging:
-		var cell_coords = floor(item.position / CELL_SIZE)
-		var cell_index = _coords_to_array_index(cell_coords)
+		# make sure target cell index is within grid bounds
+		# var cell_coords = floor(item.position / CELL_SIZE)
+		var cell_coords = floor(to_local(item.global_position - GRID_OFFSET) / CELL_SIZE)
+		if cell_coords.x < 0 or cell_coords.x >= GRID_SIZE.x or cell_coords.y < 0 or cell_coords.y >= GRID_SIZE.y:
+			print("invalid move, resetting item to original position")
+			item.position = item.position_before_drag
+			return
 		
-		# TODO: multi-cell items
 		# make sure target cells are not occupied
+		var cell_index = _coords_to_array_index(cell_coords)
 		if grid_occupation[cell_index]:
 			print("invalid move, resetting item to original position")
 			item.position = item.position_before_drag
