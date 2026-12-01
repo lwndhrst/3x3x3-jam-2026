@@ -97,20 +97,20 @@ func _on_drag(item: Node2D) -> void:
 		print(cell_coords)
 		if cell_coords.x < 0 or cell_coords.x >= GRID_SIZE.x or cell_coords.y < 0 or cell_coords.y >= GRID_SIZE.y:
 			print("cell coords out of bounds, resetting item to original position")
-			item.position = item.position_before_drag
+			item.position = item.global_position_before_drag
 			return
 		
 		# make sure target cells are not occupied
 		var cell_index = _coords_to_array_index(cell_coords)
 		if grid_occupation[cell_index]:
 			print("target cell already occupied, resetting item to original position")
-			item.position = item.position_before_drag
+			item.position = item.global_position_before_drag
 			return
 		
 		item.global_position = cell_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
 		grid_occupation[cell_index] = true
 		
-		var prev_cell_coords = floor(item.position_before_drag / CELL_SIZE)
+		var prev_cell_coords = floor(to_local(item.global_position_before_drag + GRID_OFFSET) / CELL_SIZE)
 		grid_occupation[_coords_to_array_index(prev_cell_coords)] = false
 		
 		_compute_symmetry_scores()
