@@ -22,6 +22,7 @@ script = ExtResource("1_mw074")
 
 [node name="EnemyBody" type="AnimatedSprite2D" parent="Animation" unique_id=505049627]
 sprite_frames = SubResource("SpriteFrames_40ajd")
+autoplay = "default"
 
 [node name="Shadow" type="Sprite2D" parent="Animation" unique_id=1990768645]
 z_index = -1

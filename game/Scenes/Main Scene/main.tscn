@@ -1,14 +1,29 @@
 [gd_scene format=3 uid="uid://d2otw4h52n665"]
 
+[ext_resource type="Script" uid="uid://dw6dag3pl3b7l" path="res://Scenes/Slot1/slot_1.gd" id="1_ao0lg"]
+[ext_resource type="PackedScene" uid="uid://d1w5ccem33kle" path="res://Scenes/Player/player.tscn" id="1_gka8t"]
+[ext_resource type="Script" uid="uid://cc5c2dhh0hsel" path="res://Scenes/Slot2/slot_2.gd" id="3_oqes1"]
+[ext_resource type="PackedScene" uid="uid://drhkcd78218ty" path="res://Scenes/Enemy/enemy.tscn" id="4_vjhtc"]
+
 [node name="Main" type="Node" unique_id=967733868]
+metadata/_edit_horizontal_guides_ = [96.0]
+metadata/_edit_vertical_guides_ = [60.0, 260.0]
 
 [node name="World" type="Node" parent="." unique_id=1744910695]
 
 [node name="Terrain" type="Node2D" parent="World" unique_id=155928170]
 
-[node name="Player" type="Node2D" parent="World" unique_id=1246749705]
+[node name="Slot1" type="Node2D" parent="World" unique_id=1246749705]
+position = Vector2(60, 96)
+script = ExtResource("1_ao0lg")
 
-[node name="Enemies" type="Node2D" parent="World" unique_id=2081318733]
+[node name="Player" parent="World/Slot1" unique_id=1216254096 instance=ExtResource("1_gka8t")]
+
+[node name="Slot2" type="Node2D" parent="World" unique_id=2081318733]
+position = Vector2(260, 96)
+script = ExtResource("3_oqes1")
+
+[node name="Enemy" parent="World/Slot2" unique_id=1613247634 instance=ExtResource("4_vjhtc")]
 
 [node name="UI" type="Node" parent="." unique_id=1736087450]
 
