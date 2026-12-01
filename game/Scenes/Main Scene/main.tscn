@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d2otw4h52n665"]
+
+[node name="Main" type="Node" unique_id=967733868]
+
+[node name="World" type="Node" parent="." unique_id=1744910695]
+
+[node name="Terrain" type="Node2D" parent="World" unique_id=155928170]
+
+[node name="Player" type="Node2D" parent="World" unique_id=1246749705]
+
+[node name="Enemies" type="Node2D" parent="World" unique_id=2081318733]
+
+[node name="UI" type="Node" parent="." unique_id=1736087450]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=925802993]
+
+[node name="Sound" type="Node" parent="." unique_id=1863704103]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Sound" unique_id=1659080022]
