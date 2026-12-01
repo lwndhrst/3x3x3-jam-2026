@@ -29,7 +29,7 @@ script = ExtResource("3_oqes1")
 [node name="UI" type="Node" parent="." unique_id=1736087450]
 
 [node name="Inventory" parent="UI" unique_id=2058924640 instance=ExtResource("5_oqes1")]
-position = Vector2(128, 128)
+position = Vector2(320, 160)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=925802993]
 

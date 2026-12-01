@@ -62,22 +62,22 @@ func _ready() -> void:
 	
 	var item1 = _add_item()
 	var item1_coords = Vector2(0, 0)
-	item1.position = item1_coords * CELL_SIZE + CELL_OFFSET
+	item1.global_position = item1_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
 	grid_occupation[_coords_to_array_index(item1_coords)] = true
 	
 	var item2 = _add_item()
 	var item2_coords = Vector2(1, 1)
-	item2.position = item2_coords * CELL_SIZE + CELL_OFFSET
+	item2.global_position = item2_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
 	grid_occupation[_coords_to_array_index(item2_coords)] = true
 	
 	var item3 = _add_item()
 	var item3_coords = Vector2(2, 2)
-	item3.position = item3_coords * CELL_SIZE + CELL_OFFSET
+	item3.global_position = item3_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
 	grid_occupation[_coords_to_array_index(item3_coords)] = true
 	
 	var item4 = _add_item()
 	var item4_coords = Vector2(3, 3)
-	item4.position = item4_coords * CELL_SIZE + CELL_OFFSET
+	item4.global_position = item4_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
 	grid_occupation[_coords_to_array_index(item4_coords)] = true
 
 
@@ -93,20 +93,21 @@ func _on_drag(item: Node2D) -> void:
 	if !item.dragging:
 		# make sure target cell index is within grid bounds
 		# var cell_coords = floor(item.position / CELL_SIZE)
-		var cell_coords = floor(to_local(item.global_position - GRID_OFFSET) / CELL_SIZE)
+		var cell_coords = floor(to_local(item.global_position + GRID_OFFSET) / CELL_SIZE)
+		print(cell_coords)
 		if cell_coords.x < 0 or cell_coords.x >= GRID_SIZE.x or cell_coords.y < 0 or cell_coords.y >= GRID_SIZE.y:
-			print("invalid move, resetting item to original position")
+			print("cell coords out of bounds, resetting item to original position")
 			item.position = item.position_before_drag
 			return
 		
 		# make sure target cells are not occupied
 		var cell_index = _coords_to_array_index(cell_coords)
 		if grid_occupation[cell_index]:
-			print("invalid move, resetting item to original position")
+			print("target cell already occupied, resetting item to original position")
 			item.position = item.position_before_drag
 			return
 		
-		item.position = cell_coords * CELL_SIZE + CELL_OFFSET
+		item.global_position = cell_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
 		grid_occupation[cell_index] = true
 		
 		var prev_cell_coords = floor(item.position_before_drag / CELL_SIZE)
@@ -114,7 +115,7 @@ func _on_drag(item: Node2D) -> void:
 		
 		_compute_symmetry_scores()
 		
-		# print("horizontal symmetry: %d" % symmetry_horizontal)
-		# print("vertical symmetry:   %d" % symmetry_vertical)
+		print("horizontal symmetry: %d" % symmetry_horizontal)
+		print("vertical symmetry:   %d" % symmetry_vertical)
 		
 		# print(grid_occupation)
