@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://budqvk2nvijuf"]
+
+[ext_resource type="Texture2D" uid="uid://bolu7yhxhecpg" path="res://Sprites/Enemies/Skellies/Sculby/Sculby1.png" id="1_yegdp"]
+[ext_resource type="Texture2D" uid="uid://dbngp666g4dny" path="res://Sprites/Enemies/Skellies/Sculby/Sculby2.png" id="2_myb7d"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_yegdp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_myb7d")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

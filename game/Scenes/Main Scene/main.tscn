@@ -6,7 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://v47qscaj60k8" path="res://Sprites/BG2/BG2.png" id="2_lmt48"]
 [ext_resource type="Script" uid="uid://cc5c2dhh0hsel" path="res://Scenes/Slot2/slot_2.gd" id="3_oqes1"]
 [ext_resource type="PackedScene" uid="uid://drhkcd78218ty" path="res://Scenes/Enemy/enemy.tscn" id="4_vjhtc"]
+[ext_resource type="Texture2D" uid="uid://dvbcyqd5alb0n" path="res://Sprites/Player/PlayerHPBar/PHPbarOver.png" id="5_j4e7m"]
 [ext_resource type="PackedScene" uid="uid://b37d6nibdl8it" path="res://Scenes/Inventory/inventory.tscn" id="5_oqes1"]
+[ext_resource type="Texture2D" uid="uid://ywcoy48u6xox" path="res://Sprites/Player/PlayerHPBar/PHPbarProgress.png" id="6_g5fwm"]
+[ext_resource type="Texture2D" uid="uid://djic2asgculxf" path="res://Sprites/Enemies/HPBar/NormalOver.png" id="9_bvd32"]
+[ext_resource type="Texture2D" uid="uid://bg3btxxfy7cqm" path="res://Sprites/Enemies/HPBar/NormalProgress.png" id="10_6sxxr"]
 
 [sub_resource type="Curve" id="Curve_2r00m"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -91,11 +95,59 @@ script = ExtResource("1_ao0lg")
 
 [node name="Player" parent="World/Slot1" unique_id=1216254096 instance=ExtResource("1_gka8t")]
 
+[node name="SlotHP" type="TextureProgressBar" parent="World/Slot1" unique_id=361816428]
+offset_left = -34.0
+offset_top = 59.0
+offset_right = 33.0
+offset_bottom = 82.0
+value = 100.0
+texture_over = ExtResource("5_j4e7m")
+texture_progress = ExtResource("6_g5fwm")
+
 [node name="Slot2" type="Node2D" parent="World" unique_id=2081318733]
 position = Vector2(540, 234)
 script = ExtResource("3_oqes1")
 
 [node name="Enemy" parent="World/Slot2" unique_id=1613247634 instance=ExtResource("4_vjhtc")]
+
+[node name="SlotHP" type="TextureProgressBar" parent="World/Slot2" unique_id=231458396]
+offset_left = -27.0
+offset_top = 62.0
+offset_right = 30.0
+offset_bottom = 81.0
+value = 100.0
+texture_over = ExtResource("9_bvd32")
+texture_progress = ExtResource("10_6sxxr")
+
+[node name="Slot3" type="Node2D" parent="World" unique_id=1182893906]
+position = Vector2(451, 222)
+script = ExtResource("3_oqes1")
+
+[node name="Enemy" parent="World/Slot3" unique_id=1195637265 instance=ExtResource("4_vjhtc")]
+
+[node name="SlotHP" type="TextureProgressBar" parent="World/Slot3" unique_id=988442036]
+offset_left = -27.0
+offset_top = 62.0
+offset_right = 30.0
+offset_bottom = 81.0
+value = 100.0
+texture_over = ExtResource("9_bvd32")
+texture_progress = ExtResource("10_6sxxr")
+
+[node name="Slot4" type="Node2D" parent="World" unique_id=42656448]
+position = Vector2(629, 250)
+script = ExtResource("3_oqes1")
+
+[node name="Enemy" parent="World/Slot4" unique_id=952328651 instance=ExtResource("4_vjhtc")]
+
+[node name="SlotHP" type="TextureProgressBar" parent="World/Slot4" unique_id=19184786]
+offset_left = -27.0
+offset_top = 62.0
+offset_right = 30.0
+offset_bottom = 81.0
+value = 100.0
+texture_over = ExtResource("9_bvd32")
+texture_progress = ExtResource("10_6sxxr")
 
 [node name="UI" type="Node" parent="." unique_id=1736087450]
 

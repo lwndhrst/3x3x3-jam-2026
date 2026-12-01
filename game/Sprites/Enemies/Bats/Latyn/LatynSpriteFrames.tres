@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dldiihm5oe8pt"]
+
+[ext_resource type="Texture2D" uid="uid://dsj75yw3u3j5i" path="res://Sprites/Enemies/Bats/Latyn/Latyn1.png" id="1_wvm51"]
+[ext_resource type="Texture2D" uid="uid://76f4gulk340x" path="res://Sprites/Enemies/Bats/Latyn/Latyn2.png" id="2_7lf8v"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wvm51")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7lf8v")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

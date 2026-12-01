@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cihuid37tre3p"]
+
+[ext_resource type="Texture2D" uid="uid://cokbh2r48k2oc" path="res://Sprites/Enemies/Bats/Baylic/Baylic1.png" id="1_ndl58"]
+[ext_resource type="Texture2D" uid="uid://38ckv1pllfea" path="res://Sprites/Enemies/Bats/Baylic/Baylic2.png" id="2_cbce3"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ndl58")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_cbce3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://d0vvtua5oo0ek"]
+
+[ext_resource type="Texture2D" uid="uid://cgfs3fh2henwn" path="res://Sprites/Enemies/Skellies/Strubky/Strubky1.png" id="1_k0ndu"]
+[ext_resource type="Texture2D" uid="uid://b26svewp3u8ax" path="res://Sprites/Enemies/Skellies/Strubky/Strubky2.png" id="2_wjc63"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_k0ndu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wjc63")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

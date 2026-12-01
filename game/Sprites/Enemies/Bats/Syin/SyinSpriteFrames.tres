@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://ceghrj0hqm3at"]
+
+[ext_resource type="Texture2D" uid="uid://b7o6x6rvecfkm" path="res://Sprites/Enemies/Bats/Syin/Syin1.png" id="1_g351b"]
+[ext_resource type="Texture2D" uid="uid://miygsyeu2nsm" path="res://Sprites/Enemies/Bats/Syin/Syin2.png" id="2_hcvtm"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_g351b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_hcvtm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
