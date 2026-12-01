@@ -1,8 +1,57 @@
 [gd_scene format=3 uid="uid://d1w5ccem33kle"]
 
+[ext_resource type="Script" uid="uid://bigahcgeobwf2" path="res://Scenes/Player/player.gd" id="1_htcer"]
+[ext_resource type="Texture2D" uid="uid://b728ip6lcblyf" path="res://Sprites/Player/Body/Idle/Player1.png" id="1_jlvik"]
+[ext_resource type="Texture2D" uid="uid://1b5w6uvr7e42" path="res://Sprites/Player/Body/Idle/Player2.png" id="2_gk6dx"]
+[ext_resource type="Texture2D" uid="uid://b1s5qewgaoxd4" path="res://Sprites/Player/Body/Idle/Player3.png" id="3_jhyir"]
+[ext_resource type="Texture2D" uid="uid://bk7c8c5jd71su" path="res://Sprites/Player/Body/Idle/Player4.png" id="4_74mp2"]
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_tugb3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gk6dx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jhyir")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_74mp2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_jlvik")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_htcer"]
+interpolation_mode = 1
+colors = PackedColorArray(0.24705882, 0.5686275, 0.654902, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_40ajd"]
+gradient = SubResource("Gradient_htcer")
+width = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.75, 0.75)
 
 [node name="Player" type="Node2D" unique_id=1216254096]
+script = ExtResource("1_htcer")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1423062505]
+[node name="Animation" type="Node2D" parent="." unique_id=1770378600]
+
+[node name="PlayerBody" type="AnimatedSprite2D" parent="Animation" unique_id=1423062505]
 sprite_frames = SubResource("SpriteFrames_tugb3")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.026044229
+
+[node name="Shadow" type="Sprite2D" parent="Animation" unique_id=766786611]
+z_index = -1
+position = Vector2(0, 38)
+texture = SubResource("GradientTexture2D_40ajd")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1973196761]
+zoom = Vector2(4, 4)
