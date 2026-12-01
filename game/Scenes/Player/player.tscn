@@ -52,6 +52,3 @@ frame_progress = 0.026044229
 z_index = -1
 position = Vector2(0, 38)
 texture = SubResource("GradientTexture2D_40ajd")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1973196761]
-zoom = Vector2(4, 4)
