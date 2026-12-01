@@ -6,7 +6,7 @@ signal drag_signal(item: Node2D)
 
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
 @onready var sprite_2d: Sprite2D = $Area2D/Sprite2D
-var occupied_coords = []
+var occupied_coords: Array[Vector2] = []
 
 
 enum ItemType {
@@ -41,19 +41,19 @@ func _ready() -> void:
 	if item_type == ItemType._1x1:
 		collision_shape_2d.shape = COLLISION_RECT_1X1
 		sprite_2d.texture = SPRITE_1X1
-		occupied_coords = [Vector2i(0, 0)]
+		occupied_coords = [Vector2(0, 0)]
 	elif item_type == ItemType._1x3:
 		collision_shape_2d.shape = COLLISION_RECT_1X3
 		sprite_2d.texture = SPRITE_1X3
-		occupied_coords = [Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1)]
+		occupied_coords = [Vector2(0, -1), Vector2(0, 0), Vector2(0, 1)]
 	elif item_type == ItemType._3x1:
 		collision_shape_2d.shape = COLLISION_RECT_3X1
 		sprite_2d.texture = SPRITE_3X1
-		occupied_coords = [Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0)]
+		occupied_coords = [Vector2(-1, 0), Vector2(0, 0), Vector2(1, 0)]
 	elif item_type == ItemType._3x3:
 		collision_shape_2d.shape = COLLISION_RECT_3X3
 		sprite_2d.texture = SPRITE_3X3
-		occupied_coords = [Vector2i(-1, -1), Vector2i(-1, 0), Vector2i(-1, 1), Vector2i(0, 1), Vector2i(1, 1), Vector2i(1, 0), Vector2i(1, -1), Vector2i(0, -1), Vector2i(0, 0)]
+		occupied_coords = [Vector2(-1, -1), Vector2(-1, 0), Vector2(-1, 1), Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(1, -1), Vector2(0, -1), Vector2(0, 0)]
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -66,8 +66,9 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			global_position_before_drag = self.global_position
-			dragging = true
-			# emit_signal("drag_signal", self)
+			if !dragging:
+				dragging = true
+				emit_signal("drag_signal", self)
 		elif event.button_index == MOUSE_BUTTON_LEFT and !event.pressed:
 			if dragging:
 				dragging = false
