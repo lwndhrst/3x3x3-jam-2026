@@ -11,6 +11,9 @@ const CELL_OFFSET = 0.5 * CELL_SIZE
 
 
 var grid_occupation: Array[bool] = []
+var symmetry_horizontal = 0
+var symmetry_vertical = 0
+var symmetry_rotational = 0
 
 
 func _coords_to_array_index(coords: Vector2i) -> int:
@@ -22,6 +25,33 @@ func _add_item() -> Node2D:
 	items.add_child(item)
 	item.drag_signal.connect(_on_drag)
 	return item
+
+
+func _compare_cells(coords_a: Vector2i, coords_b: Vector2i) -> bool:
+	var cell_index_a = _coords_to_array_index(coords_a)
+	var cell_index_b = _coords_to_array_index(coords_b)
+	return grid_occupation[cell_index_a] and grid_occupation[cell_index_b]
+
+
+func _compute_symmetry_scores() -> void:
+	# horizontal symmetry score:
+	# reflect along vertical axis and count overlapping cells
+	# 0 1 2 3 | 4 5 6 7
+	symmetry_horizontal = 0
+	for y in range(GRID_SIZE.y):
+		for x in range(GRID_SIZE.x >> 1):
+			if _compare_cells(Vector2i(x, y), Vector2i(GRID_SIZE.x - x - 1, y)):
+				symmetry_horizontal += 1
+	
+	# vertical symmetry score:
+	# reflect along horizontal axis and count overlapping cells
+	symmetry_vertical = 0
+	for x in range(GRID_SIZE.x):
+		for y in range(GRID_SIZE.y >> 1):
+			if _compare_cells(Vector2i(x, y), Vector2i(x, GRID_SIZE.y - y - 1)):
+				symmetry_vertical += 1
+	
+	# TODO: rotational symmetry
 
 
 # Called when the node enters the scene tree for the first time.
@@ -38,6 +68,16 @@ func _ready() -> void:
 	var item2_coords = Vector2(1, 1)
 	item2.position = item2_coords * CELL_SIZE + CELL_OFFSET
 	grid_occupation[_coords_to_array_index(item2_coords)] = true
+	
+	var item3 = _add_item()
+	var item3_coords = Vector2(2, 2)
+	item3.position = item3_coords * CELL_SIZE + CELL_OFFSET
+	grid_occupation[_coords_to_array_index(item3_coords)] = true
+	
+	var item4 = _add_item()
+	var item4_coords = Vector2(3, 3)
+	item4.position = item4_coords * CELL_SIZE + CELL_OFFSET
+	grid_occupation[_coords_to_array_index(item4_coords)] = true
 
 
 
@@ -52,7 +92,7 @@ func _on_drag(item: Node2D) -> void:
 		var cell_coords = floor(item.position / CELL_SIZE)
 		var cell_index = _coords_to_array_index(cell_coords)
 		
-		# TODO: multi-cell blocks
+		# TODO: multi-cell items
 		# make sure target cells are not occupied
 		if grid_occupation[cell_index]:
 			print("invalid move, resetting item to original position")
@@ -64,5 +104,10 @@ func _on_drag(item: Node2D) -> void:
 		
 		var prev_cell_coords = floor(item.position_before_drag / CELL_SIZE)
 		grid_occupation[_coords_to_array_index(prev_cell_coords)] = false
+		
+		_compute_symmetry_scores()
+		
+		# print("horizontal symmetry: %d" % symmetry_horizontal)
+		# print("vertical symmetry:   %d" % symmetry_vertical)
 		
 		# print(grid_occupation)
