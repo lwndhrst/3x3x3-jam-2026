@@ -17,15 +17,30 @@ var symmetry_vertical = 0
 var symmetry_rotational = 0
 
 
-func _coords_to_array_index(coords: Vector2i) -> int:
-	return coords.y * GRID_SIZE.x + coords.x
-
-
 func _add_item() -> Node2D:
 	var item = ITEM.instantiate()
 	items.add_child(item)
 	item.drag_signal.connect(_on_drag)
 	return item
+
+
+func _coords_to_array_index(coords: Vector2i) -> int:
+	return coords.y * GRID_SIZE.x + coords.x
+
+
+func _validate_target_position(target_coords: Vector2, occupied_coords: Array[Vector2]) -> bool:
+	for coords in occupied_coords:
+		var cell_coords = target_coords + coords
+		if cell_coords.x < 0 or cell_coords.x >= GRID_SIZE.x or cell_coords.y < 0 or cell_coords.y >= GRID_SIZE.y:
+			print("cell coords out of bounds: %d, %d" % [cell_coords.x, cell_coords.y])
+			return false
+		
+		var cell_index = _coords_to_array_index(cell_coords)
+		if grid_occupation[cell_index]:
+			print("cell already occupied: %d, %d" % [cell_coords.x, cell_coords.y])
+			return false
+	
+	return true
 
 
 func _compare_cells(coords_a: Vector2i, coords_b: Vector2i) -> bool:
@@ -61,20 +76,22 @@ func _ready() -> void:
 	grid_occupation.fill(false)
 	
 	var item1 = _add_item()
-	var item1_coords = Vector2(0, 0)
+	var item1_coords = Vector2(1, 1)
 	item1.global_position = item1_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
-	grid_occupation[_coords_to_array_index(item1_coords)] = true
+	for coords in item1.occupied_coords:
+		grid_occupation[_coords_to_array_index(item1_coords + coords)] = true
 	
 	var item2 = _add_item()
-	var item2_coords = Vector2(1, 1)
+	var item2_coords = Vector2(2, 6)
 	item2.global_position = item2_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
-	grid_occupation[_coords_to_array_index(item2_coords)] = true
+	for coords in item2.occupied_coords:
+		grid_occupation[_coords_to_array_index(item2_coords + coords)] = true
 	
 	var item3 = _add_item()
-	var item3_coords = Vector2(2, 2)
+	var item3_coords = Vector2(6, 3)
 	item3.global_position = item3_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
-	grid_occupation[_coords_to_array_index(item3_coords)] = true
-
+	for coords in item3.occupied_coords:
+		grid_occupation[_coords_to_array_index(item3_coords + coords)] = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -83,31 +100,33 @@ func _process(_delta: float) -> void:
 
 
 func _on_drag(item: Node2D) -> void:
-	# TODO: multi-cell items
+	# mark previous item cells as free on drag start
+	if item.dragging:
+		var prev_cell_coords = floor(to_local(item.global_position_before_drag + GRID_OFFSET) / CELL_SIZE)
+		for coords in item.occupied_coords:
+			var cell_coords = prev_cell_coords + coords
+			if !(cell_coords.x < 0 or cell_coords.x >= GRID_SIZE.x or cell_coords.y < 0 or cell_coords.y >= GRID_SIZE.y):
+				grid_occupation[_coords_to_array_index(prev_cell_coords + coords)] = false
 	
 	# snap to grid on drag finish
-	if !item.dragging:
-		# make sure target cell index is within grid bounds
-		var cell_coords = floor(to_local(item.global_position + GRID_OFFSET) / CELL_SIZE)
-		if cell_coords.x < 0 or cell_coords.x >= GRID_SIZE.x or cell_coords.y < 0 or cell_coords.y >= GRID_SIZE.y:
-			print("cell coords out of bounds, resetting item to original position")
-			item.position = item.global_position_before_drag
+	elif !item.dragging:
+		var target_cell_coords = floor(to_local(item.global_position + GRID_OFFSET) / CELL_SIZE)
+		if !_validate_target_position(target_cell_coords, item.occupied_coords):
+			print("resetting item to original position")
+			item.global_position = item.global_position_before_drag
+			
+			# mark previous item cells as occupied if reset
+			var prev_cell_coords = floor(to_local(item.global_position_before_drag + GRID_OFFSET) / CELL_SIZE)
+			for coords in item.occupied_coords:
+				var cell_coords = prev_cell_coords + coords
+				if !(cell_coords.x < 0 or cell_coords.x >= GRID_SIZE.x or cell_coords.y < 0 or cell_coords.y >= GRID_SIZE.y):
+					grid_occupation[_coords_to_array_index(prev_cell_coords + coords)] = true
+			
 			return
 		
-		# make sure target cells are not occupied
-		var cell_index = _coords_to_array_index(cell_coords)
-		if grid_occupation[cell_index]:
-			print("target cell already occupied, resetting item to original position")
-			item.position = item.global_position_before_drag
-			return
-		
-		item.global_position = cell_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
-		grid_occupation[cell_index] = true
-		
-		# mark previous item location as free if it was on the grid
-		var prev_cell_coords = floor(to_local(item.global_position_before_drag + GRID_OFFSET) / CELL_SIZE)
-		if !(prev_cell_coords.x < 0 or prev_cell_coords.x >= GRID_SIZE.x or prev_cell_coords.y < 0 or prev_cell_coords.y >= GRID_SIZE.y):
-			grid_occupation[_coords_to_array_index(prev_cell_coords)] = false
+		item.global_position = target_cell_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
+		for coords in item.occupied_coords:
+			grid_occupation[_coords_to_array_index(target_cell_coords + coords)] = true
 		
 		_compute_symmetry_scores()
 		
