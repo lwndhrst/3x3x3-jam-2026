@@ -1,27 +1,96 @@
 [gd_scene format=3 uid="uid://d2otw4h52n665"]
 
+[ext_resource type="Texture2D" uid="uid://babai4s2org8f" path="res://Sprites/BG2/BG2Overlay.png" id="1_18di2"]
 [ext_resource type="Script" uid="uid://dw6dag3pl3b7l" path="res://Scenes/Slot1/slot_1.gd" id="1_ao0lg"]
 [ext_resource type="PackedScene" uid="uid://d1w5ccem33kle" path="res://Scenes/Player/player.tscn" id="1_gka8t"]
+[ext_resource type="Texture2D" uid="uid://v47qscaj60k8" path="res://Sprites/BG2/BG2.png" id="2_lmt48"]
 [ext_resource type="Script" uid="uid://cc5c2dhh0hsel" path="res://Scenes/Slot2/slot_2.gd" id="3_oqes1"]
 [ext_resource type="PackedScene" uid="uid://drhkcd78218ty" path="res://Scenes/Enemy/enemy.tscn" id="4_vjhtc"]
 [ext_resource type="PackedScene" uid="uid://b37d6nibdl8it" path="res://Scenes/Inventory/inventory.tscn" id="5_oqes1"]
 
+[sub_resource type="Curve" id="Curve_2r00m"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_1al0i"]
+curve = SubResource("Curve_2r00m")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_40ajd"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(400, 19.135, 1)
+gravity = Vector3(0, 10, 0)
+scale_min = 0.0
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_1al0i")
+color = Color(0.07450981, 0.20392157, 0.2784314, 1)
+
+[sub_resource type="Curve" id="Curve_j4e7m"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_g5fwm"]
+curve = SubResource("Curve_j4e7m")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bvd32"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(400, 19.135, 1)
+gravity = Vector3(0, 10, 0)
+scale_min = 0.0
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_g5fwm")
+color = Color(0.47843137, 0.9372549, 0.9254902, 1)
+
 [node name="Main" type="Node" unique_id=967733868]
-metadata/_edit_horizontal_guides_ = [96.0]
-metadata/_edit_vertical_guides_ = [60.0, 260.0]
+metadata/_edit_horizontal_guides_ = [234.0]
+metadata/_edit_vertical_guides_ = [100.0, 540.0]
 
 [node name="World" type="Node" parent="." unique_id=1744910695]
 
 [node name="Terrain" type="Node2D" parent="World" unique_id=155928170]
+z_index = -3
+
+[node name="Ice Particles" type="GPUParticles2D" parent="World/Terrain" unique_id=1153694119]
+z_index = -1
+position = Vector2(300, 5)
+amount = 80
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_40ajd")
+
+[node name="Ice Particles2" type="GPUParticles2D" parent="World/Terrain" unique_id=827290052]
+position = Vector2(300, 132)
+amount = 50
+lifetime = 4.0
+process_material = SubResource("ParticleProcessMaterial_bvd32")
+
+[node name="BGOverlay" type="Sprite2D" parent="World/Terrain" unique_id=523601119]
+z_index = -1
+position = Vector2(322, 160)
+texture = ExtResource("1_18di2")
+
+[node name="BG1" type="Sprite2D" parent="World/Terrain" unique_id=360524397]
+z_index = -2
+position = Vector2(322, 160)
+texture = ExtResource("2_lmt48")
+
+[node name="ColorRect" type="ColorRect" parent="World/Terrain" unique_id=776990532]
+z_index = -10
+custom_minimum_size = Vector2(50, 50)
+offset_left = -35.0
+offset_top = -28.0
+offset_right = 680.0
+offset_bottom = 352.0
+color = Color(0.07450981, 0.20392157, 0.2784314, 1)
 
 [node name="Slot1" type="Node2D" parent="World" unique_id=1246749705]
-position = Vector2(60, 96)
+position = Vector2(100, 234)
 script = ExtResource("1_ao0lg")
 
 [node name="Player" parent="World/Slot1" unique_id=1216254096 instance=ExtResource("1_gka8t")]
 
 [node name="Slot2" type="Node2D" parent="World" unique_id=2081318733]
-position = Vector2(260, 96)
+position = Vector2(540, 234)
 script = ExtResource("3_oqes1")
 
 [node name="Enemy" parent="World/Slot2" unique_id=1613247634 instance=ExtResource("4_vjhtc")]
