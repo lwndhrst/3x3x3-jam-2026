@@ -74,11 +74,7 @@ func _ready() -> void:
 	var item3_coords = Vector2(2, 2)
 	item3.global_position = item3_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
 	grid_occupation[_coords_to_array_index(item3_coords)] = true
-	
-	var item4 = _add_item()
-	var item4_coords = Vector2(3, 3)
-	item4.global_position = item4_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
-	grid_occupation[_coords_to_array_index(item4_coords)] = true
+
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -92,26 +88,26 @@ func _on_drag(item: Node2D) -> void:
 	# snap to grid on drag finish
 	if !item.dragging:
 		# make sure target cell index is within grid bounds
-		# var cell_coords = floor(item.position / CELL_SIZE)
 		var cell_coords = floor(to_local(item.global_position + GRID_OFFSET) / CELL_SIZE)
-		print(cell_coords)
 		if cell_coords.x < 0 or cell_coords.x >= GRID_SIZE.x or cell_coords.y < 0 or cell_coords.y >= GRID_SIZE.y:
 			print("cell coords out of bounds, resetting item to original position")
-			item.position = item.position_before_drag
+			item.position = item.global_position_before_drag
 			return
 		
 		# make sure target cells are not occupied
 		var cell_index = _coords_to_array_index(cell_coords)
 		if grid_occupation[cell_index]:
 			print("target cell already occupied, resetting item to original position")
-			item.position = item.position_before_drag
+			item.position = item.global_position_before_drag
 			return
 		
 		item.global_position = cell_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
 		grid_occupation[cell_index] = true
 		
-		var prev_cell_coords = floor(item.position_before_drag / CELL_SIZE)
-		grid_occupation[_coords_to_array_index(prev_cell_coords)] = false
+		# mark previous item location as free if it was on the grid
+		var prev_cell_coords = floor(to_local(item.global_position_before_drag + GRID_OFFSET) / CELL_SIZE)
+		if !(prev_cell_coords.x < 0 or prev_cell_coords.x >= GRID_SIZE.x or prev_cell_coords.y < 0 or prev_cell_coords.y >= GRID_SIZE.y):
+			grid_occupation[_coords_to_array_index(prev_cell_coords)] = false
 		
 		_compute_symmetry_scores()
 		
