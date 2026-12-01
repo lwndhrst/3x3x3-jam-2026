@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://d2otw4h52n665"]
 
+[ext_resource type="PackedScene" uid="uid://b37d6nibdl8it" path="res://Scenes/Inventory/inventory.tscn" id="1_gka8t"]
+
 [node name="Main" type="Node" unique_id=967733868]
 
 [node name="World" type="Node" parent="." unique_id=1744910695]
@@ -11,6 +13,9 @@
 [node name="Enemies" type="Node2D" parent="World" unique_id=2081318733]
 
 [node name="UI" type="Node" parent="." unique_id=1736087450]
+
+[node name="Inventory" parent="UI" unique_id=2058924640 instance=ExtResource("1_gka8t")]
+position = Vector2(128, 128)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=925802993]
 
