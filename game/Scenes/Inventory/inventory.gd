@@ -5,9 +5,12 @@ signal continue_signal
 
 
 @onready var items: Node = $Items
+@onready var new_items: Node2D = $NewItems
 
 
-const ITEM = preload("uid://dqgvcr46u44ur")
+const ITEM = preload("res://Scenes/Inventory/item.tscn")
+
+
 const GRID_SIZE = Vector2i(8, 8)
 const CELL_SIZE = Vector2(32, 32)
 const GRID_OFFSET = 0.5 * Vector2(GRID_SIZE) * CELL_SIZE
@@ -20,11 +23,12 @@ var symmetry_vertical = 0
 var symmetry_rotational = 0
 
 
-func _add_item() -> Node2D:
-	var item = ITEM.instantiate()
-	items.add_child(item, true)
-	item.drag_signal.connect(_on_drag)
-	return item
+func _generate_items() -> void:
+	for i in range(3):
+		var item = ITEM.instantiate()
+		new_items.add_child(item, true)
+		item.position = Vector2(i * 96 + 48, 48)
+		item.drag_signal.connect(_on_drag)
 
 
 func hide_items() -> void:
@@ -88,23 +92,26 @@ func _ready() -> void:
 	grid_occupation.resize(GRID_SIZE.x * GRID_SIZE.y)
 	grid_occupation.fill(false)
 	
-	var item1 = _add_item()
-	var item1_coords = Vector2(1, 1)
-	item1.global_position = item1_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
-	for coords in item1.occupied_coords:
-		grid_occupation[_coords_to_array_index(item1_coords + coords)] = true
+	# TODO: regenerate items when entering inventory state
+	_generate_items()
 	
-	var item2 = _add_item()
-	var item2_coords = Vector2(2, 6)
-	item2.global_position = item2_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
-	for coords in item2.occupied_coords:
-		grid_occupation[_coords_to_array_index(item2_coords + coords)] = true
+	# var item1 = _add_item()
+	# var item1_coords = Vector2(1, 1)
+	# item1.global_position = item1_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
+	# for coords in item1.occupied_coords:
+	# 	grid_occupation[_coords_to_array_index(item1_coords + coords)] = true
 	
-	var item3 = _add_item()
-	var item3_coords = Vector2(6, 3)
-	item3.global_position = item3_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
-	for coords in item3.occupied_coords:
-		grid_occupation[_coords_to_array_index(item3_coords + coords)] = true
+	# var item2 = _add_item()
+	# var item2_coords = Vector2(2, 6)
+	# item2.global_position = item2_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
+	# for coords in item2.occupied_coords:
+	# 	grid_occupation[_coords_to_array_index(item2_coords + coords)] = true
+	
+	# var item3 = _add_item()
+	# var item3_coords = Vector2(6, 3)
+	# item3.global_position = item3_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
+	# for coords in item3.occupied_coords:
+	# 	grid_occupation[_coords_to_array_index(item3_coords + coords)] = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -114,7 +121,7 @@ func _process(_delta: float) -> void:
 
 func _on_drag(item: Node2D) -> void:
 	# mark previous item cells as free on drag start
-	if item.dragging:
+	if item.dragging and !item.is_new:
 		var prev_cell_coords = floor(to_local(item.global_position_before_drag + GRID_OFFSET) / CELL_SIZE)
 		for coords in item.occupied_coords:
 			var cell_coords = prev_cell_coords + coords
@@ -137,6 +144,16 @@ func _on_drag(item: Node2D) -> void:
 			
 			return
 		
+		if item.is_new:
+			item.is_new = false
+			new_items.remove_child(item)
+			items.add_child(item, true)
+			
+			# remove other new items as the player is only allowed to pick one
+			for other_item in new_items.get_children():
+				new_items.remove_child(other_item)
+				other_item.queue_free()
+		
 		item.global_position = target_cell_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
 		for coords in item.occupied_coords:
 			grid_occupation[_coords_to_array_index(target_cell_coords + coords)] = true
@@ -149,7 +166,7 @@ func _on_drag(item: Node2D) -> void:
 		# print(grid_occupation)
 
 
-func _on_continue_button_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_continue_button_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			emit_signal("continue_signal")

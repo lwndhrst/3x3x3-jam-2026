@@ -19,16 +19,17 @@ shape = SubResource("RectangleShape2D_2ofg4")
 texture = ExtResource("2_de3ro")
 
 [node name="ContinueButton" type="Area2D" parent="." unique_id=1562935745]
-position = Vector2(288, 0)
+position = Vector2(410, 125)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ContinueButton" unique_id=1961239143]
-position = Vector2(-96, 128)
 shape = SubResource("RectangleShape2D_2ofg4")
 
 [node name="Sprite2D" type="Sprite2D" parent="ContinueButton" unique_id=867959424]
-position = Vector2(-96, 128)
 texture = ExtResource("3_ck35p")
 
 [node name="Items" type="Node" parent="." unique_id=1925097816]
+
+[node name="NewItems" type="Node2D" parent="." unique_id=2034922385]
+position = Vector2(160, -128)
 
 [connection signal="input_event" from="ContinueButton" to="." method="_on_continue_button_input_event"]

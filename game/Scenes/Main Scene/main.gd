@@ -2,6 +2,7 @@ extends Node
 
 
 @onready var inventory: Node2D = $UI/Inventory
+@onready var map: Node2D = $UI/Map
 
 
 enum State {
@@ -53,4 +54,6 @@ func _process(_delta: float) -> void:
 func _on_inventory_continue() -> void:
 	inventory.hide_items()
 	inventory.hide()
+	
 	current_state = State.Map
+	map.show()
