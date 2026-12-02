@@ -1,5 +1,6 @@
 extends Node2D
 
+
 @onready var animation: Node2D = $Animation
 @onready var enemy_body: AnimatedSprite2D = $Animation/EnemyBody
 var slot_hp: TextureProgressBar
@@ -19,18 +20,32 @@ var skelly_enemies : Array = ["Lesky", "Sculby", "Strubek", "Skuber the Twins"]
 var angel_enemies : Array = ["Baylic", "Latyn", "Syin", "Seraciel"]
 var boss_enemies : Array = ["Skuber the Twins", "Seraciel"]
 #Easy
-var easy_skelly_enemies : Array = ["Lesky", "Sculby"]
+var easy_skelly_enemies : Array = ["Lesky"]
 var normal_skelly_enemies : Array = ["Sculby", "Strubek"]
 #Normal
-var easy_angel_enemies : Array = ["Latyn", "Syin"]
+var easy_angel_enemies : Array = ["Syin"]
 var normal_angel_enemies : Array = ["Baylic", "Latyn"]
 #Boss
 var skelly_boss : Array = ["Skuber the Twins"]
 var angel_boss : Array = ["Seraciel"]
+
+
+var max_health_dict : Dictionary = {
+	"Lesky": 10,
+	"Syin": 10,
+	"Sculby": 15,
+	"Strubek": 20,
+	"Baylic": 15,
+	"Latyn": 20,
+	"Seraciel": 50,
+	"Skuber the Twins": 80,
+}
+
+
 # TODO: max health and damage by enemy type
-var max_health = 10
-var health = 10
-var is_alive = true
+var max_health = 0
+var health = 0
+var is_alive = false
 var damage = 5
 
 
@@ -42,6 +57,10 @@ func update_health(incoming_damage: int, incoming_healing: int = 0) -> void:
 	
 	if health == 0:
 		is_alive = false
+		
+		# TODO: play death animation before hiding the slot
+		await get_tree().create_timer(1).timeout
+		get_parent().hide()
 
 
 # Called when the node enters the scene tree for the first time.
@@ -55,10 +74,25 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
-func change_enemy_to(enemy_name:String):
+func change_enemy_to(enemy_name: String = "None") -> void:
+	if enemy_name == "None":
+		get_parent().hide()
+		is_alive = false
+		return
+	
 	enemy_body.sprite_frames = load(enemy_types.get(enemy_name))
+	get_parent().show()
+	
 	if not enemy_body.is_playing():
 		enemy_body.play()
+	
+	max_health = max_health_dict[enemy_name]
+	health = max_health
+	slot_hp.max_value = max_health
+	slot_hp.value = max_health
+	
+	is_alive = true
+
 
 func get_attacked(duration:float = 0.2):
 	var tween : Tween = create_tween()

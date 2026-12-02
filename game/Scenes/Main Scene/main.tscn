@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://djic2asgculxf" path="res://Sprites/Enemies/HPBar/NormalOver.png" id="9_bvd32"]
 [ext_resource type="Texture2D" uid="uid://bg3btxxfy7cqm" path="res://Sprites/Enemies/HPBar/NormalProgress.png" id="10_6sxxr"]
 [ext_resource type="PackedScene" uid="uid://d1dn217rkoqkv" path="res://Scenes/Map/map.tscn" id="13_bvd32"]
+[ext_resource type="PackedScene" uid="uid://f7i184wxntxi" path="res://Scenes/Menu/GameOver.tscn" id="14_6sxxr"]
 
 [sub_resource type="Curve" id="Curve_2r00m"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -163,6 +164,11 @@ mouse_behavior_recursive = 1
 color = Color(0.07450981, 0.20392157, 0.2784314, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=925802993]
+
+[node name="Menu" type="Node2D" parent="UI" unique_id=631048746]
+
+[node name="GameOver" parent="UI/Menu" unique_id=2093154912 instance=ExtResource("14_6sxxr")]
+visible = false
 
 [node name="Sound" type="Node" parent="." unique_id=1863704103]
 

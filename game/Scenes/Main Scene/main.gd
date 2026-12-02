@@ -4,6 +4,7 @@ extends Node
 @onready var inventory: Node2D = $UI/Inventory
 @onready var map: Node2D = $UI/Map
 @onready var world: Node2D = $World
+@onready var menu_game_over: Node2D = $UI/Menu/GameOver
 
 
 @onready var slot_player: Node2D = $World/Slot1
@@ -58,13 +59,21 @@ func _on_inventory_continue() -> void:
 
 
 func _on_stage_type_selected(type: String) -> void:
-	# TODO: spawn enemies based on selected stage type
 	match type:
 		"easy":
+			_enemy_1.change_enemy_to()
+			_enemy_2.change_enemy_to()
+			_enemy_3.change_enemy_to(_enemy_1.easy_skelly_enemies.pick_random())
 			pass
 		"normal":
+			_enemy_1.change_enemy_to()
+			_enemy_2.change_enemy_to(_enemy_1.normal_skelly_enemies.pick_random())
+			_enemy_3.change_enemy_to(_enemy_1.normal_skelly_enemies.pick_random())
 			pass
 		"boss":
+			_enemy_1.change_enemy_to(_enemy_1.easy_skelly_enemies.pick_random())
+			_enemy_2.change_enemy_to(_enemy_1.normal_skelly_enemies.pick_random())
+			_enemy_3.change_enemy_to(_enemy_1.skelly_boss.pick_random())
 			pass
 	
 	map.hide()
@@ -77,6 +86,8 @@ func _on_stage_type_selected(type: String) -> void:
 
 func _on_player_died() -> void:
 	print("deadge")
+	world.hide()
+	menu_game_over.show()
 
 
 func _run_player_turn() -> void:
@@ -98,22 +109,29 @@ func _run_player_turn() -> void:
 		_player.attack(0.2)
 		_enemy_1.get_attacked(0.2)
 		_enemy_1.update_health(player_damage)
+		if !_enemy_1.is_alive:
+			await get_tree().create_timer(1).timeout
 	elif _enemy_2.is_alive:
 		_player.attack(0.2)
 		_enemy_2.get_attacked(0.2)
 		_enemy_2.update_health(player_damage)
+		if !_enemy_2.is_alive:
+			await get_tree().create_timer(1).timeout
 	elif _enemy_3.is_alive:
 		_player.attack(0.2)
 		_enemy_3.get_attacked(0.2)
 		_enemy_3.update_health(player_damage)
+		if !_enemy_3.is_alive:
+			await get_tree().create_timer(1).timeout
 	else:
 		world.hide()
 		current_state = State.Inventory
 		inventory.open()
 		return
 	
-	await get_tree().create_timer(1).timeout
-	_run_enemy_turn()
+	if _player.is_alive:
+		await get_tree().create_timer(0.5).timeout
+		_run_enemy_turn()
 
 
 func _run_enemy_turn() -> void:
@@ -126,22 +144,24 @@ func _run_enemy_turn() -> void:
 	#     no:  game over
 	
 	if _enemy_1.is_alive:
-		await get_tree().create_timer(1).timeout
+		await get_tree().create_timer(0.5).timeout
 		_enemy_1.attack(0.2)
 		_player.get_attacked(0.2)
 		_player.update_health(_enemy_1.damage)
+		await get_tree().create_timer(0.5).timeout
 	
 	if _enemy_2.is_alive and _player.is_alive:
-		await get_tree().create_timer(1).timeout
+		await get_tree().create_timer(0.5).timeout
 		_enemy_2.attack(0.2)
 		_player.get_attacked(0.2)
 		_player.update_health(_enemy_2.damage)
+		await get_tree().create_timer(0.5).timeout
 	
 	if _enemy_3.is_alive and _player.is_alive:
-		await get_tree().create_timer(1).timeout
+		await get_tree().create_timer(0.5).timeout
 		_enemy_3.attack(0.2)
 		_player.get_attacked(0.2)
 		_player.update_health(_enemy_3.damage)
+		await get_tree().create_timer(0.5).timeout
 	
-	await get_tree().create_timer(1).timeout
 	_run_player_turn()

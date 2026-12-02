@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://f7i184wxntxi"]
+
+[node name="GameOver" type="Node2D" unique_id=2093154912]
+
+[node name="Label" type="Label" parent="." unique_id=1936287235]
+offset_left = 295.0
+offset_top = 144.0
+offset_right = 354.0
+offset_bottom = 167.0
+text = "Deadge"
