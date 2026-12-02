@@ -3,6 +3,7 @@ extends Node
 
 @onready var inventory: Node2D = $UI/Inventory
 @onready var map: Node2D = $UI/Map
+@onready var world: Node2D = $World
 
 
 enum State {
@@ -20,15 +21,12 @@ var current_state = State.Inventory
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	inventory.continue_signal.connect(_on_inventory_continue)
-	pass
+	map.stage_type_selected.connect(_on_stage_type_selected)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	match current_state:
-		State.Map:
-			# TODO: actually handle map state
-			current_state = State.TurnPlayer
 		State.TurnPlayer:
 			# player attack animation
 			# compute damage dealt and hp healed based on inventory
@@ -57,3 +55,18 @@ func _on_inventory_continue() -> void:
 	
 	current_state = State.Map
 	map.show()
+
+
+func _on_stage_type_selected(type: String) -> void:
+	match type:
+		"easy":
+			pass
+		"normal":
+			pass
+		"boss":
+			pass
+	
+	map.hide()
+	
+	current_state = State.TurnPlayer
+	world.show()
