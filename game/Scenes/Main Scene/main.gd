@@ -41,6 +41,8 @@ func _ready() -> void:
 	_enemy_1 = slot_enemy_1.get_child(0)
 	_enemy_2 = slot_enemy_2.get_child(0)
 	_enemy_3 = slot_enemy_3.get_child(0)
+	
+	inventory.open()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -49,8 +51,7 @@ func _process(_delta: float) -> void:
 
 
 func _on_inventory_continue() -> void:
-	inventory.hide_items()
-	inventory.hide()
+	inventory.close()
 	
 	current_state = State.Map
 	map.show()
@@ -106,8 +107,9 @@ func _run_player_turn() -> void:
 		_enemy_3.get_attacked(0.2)
 		_enemy_3.update_health(player_damage)
 	else:
-		# TODO: open inventory with new selection of items
-		print("everything is dead, sadge")
+		world.hide()
+		current_state = State.Inventory
+		inventory.open()
 		return
 	
 	await get_tree().create_timer(1).timeout

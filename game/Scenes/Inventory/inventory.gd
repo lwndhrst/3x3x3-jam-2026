@@ -24,6 +24,11 @@ var symmetry_rotational = 0
 
 
 func _generate_items() -> void:
+	# shouldn't actually need to do this here but better be safe
+	for item in new_items.get_children():
+		new_items.remove_child(item)
+		item.queue_free()
+	
 	for i in range(3):
 		var item = ITEM.instantiate()
 		new_items.add_child(item, true)
@@ -31,14 +36,24 @@ func _generate_items() -> void:
 		item.drag_signal.connect(_on_drag)
 
 
-func hide_items() -> void:
-	for item in items.get_children():
-		item.hide()
+func open() -> void:
+	show()
 
-
-func show_items() -> void:
 	for item in items.get_children():
 		item.show()
+	
+	_generate_items()
+
+
+func close() -> void:
+	for item in new_items.get_children():
+		new_items.remove_child(item)
+		item.queue_free()
+	
+	for item in items.get_children():
+		item.hide()
+	
+	hide()
 
 
 func _coords_to_array_index(coords: Vector2i) -> int:
@@ -91,27 +106,6 @@ func _compute_symmetry_scores() -> void:
 func _ready() -> void:
 	grid_occupation.resize(GRID_SIZE.x * GRID_SIZE.y)
 	grid_occupation.fill(false)
-	
-	# TODO: regenerate items when entering inventory state
-	_generate_items()
-	
-	# var item1 = _add_item()
-	# var item1_coords = Vector2(1, 1)
-	# item1.global_position = item1_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
-	# for coords in item1.occupied_coords:
-	# 	grid_occupation[_coords_to_array_index(item1_coords + coords)] = true
-	
-	# var item2 = _add_item()
-	# var item2_coords = Vector2(2, 6)
-	# item2.global_position = item2_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
-	# for coords in item2.occupied_coords:
-	# 	grid_occupation[_coords_to_array_index(item2_coords + coords)] = true
-	
-	# var item3 = _add_item()
-	# var item3_coords = Vector2(6, 3)
-	# item3.global_position = item3_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
-	# for coords in item3.occupied_coords:
-	# 	grid_occupation[_coords_to_array_index(item3_coords + coords)] = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

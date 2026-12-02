@@ -145,6 +145,7 @@ texture_progress = ExtResource("10_6sxxr")
 [node name="UI" type="Node" parent="." unique_id=1736087450]
 
 [node name="Inventory" parent="UI" unique_id=2058924640 instance=ExtResource("5_oqes1")]
+visible = false
 position = Vector2(160, 160)
 
 [node name="Map" parent="UI" unique_id=855184281 instance=ExtResource("13_bvd32")]
