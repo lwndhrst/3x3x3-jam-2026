@@ -1,0 +1,55 @@
+extends Node
+
+
+@onready var inventory: Node2D = $UI/Inventory
+
+
+enum State {
+	Inventory = 0,
+	Map = 1,
+	TurnPlayer = 2,
+	TurnEnemy = 3,
+	GameOver = 4,
+}
+
+
+var current_state = State.Inventory
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	inventory.continue_signal.connect(_on_inventory_continue)
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	if current_state == State.Map:
+		# TODO: actually handle map state
+		current_state = State.TurnPlayer
+	elif current_state == State.TurnPlayer:
+		# player attack animation
+		# compute damage dealt and hp healed based on inventory
+		# display damage and heal amounts
+		# check if enemies are still alive
+		#   yes: enemy turn(s)
+		#   no:  inventory with new selection of 3 items or game end
+		pass
+	elif current_state == State.TurnEnemy:
+		# go through enemies left to right, for each:
+		#   enemy attack animation
+		#   compute damage dealt and hp healed based
+		#   display damage and heal amounts
+		#   check if player is still alive
+		#     yes: player turn
+		#     no:  game over
+		pass
+	elif current_state == State.GameOver:
+		# display game over screen
+		pass
+
+
+func _on_inventory_continue() -> void:
+	inventory.hide_items()
+	inventory.hide()
+	current_state = State.Map
