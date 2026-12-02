@@ -23,7 +23,7 @@ var symmetry_vertical = 0
 var symmetry_rotational = 0
 
 
-func _generate_items() -> void:
+func _generate_items(prev_stage_difficulty: String) -> void:
 	# shouldn't actually need to do this here but better be safe
 	for item in new_items.get_children():
 		new_items.remove_child(item)
@@ -31,18 +31,21 @@ func _generate_items() -> void:
 	
 	for i in range(3):
 		var item = ITEM.instantiate()
+		
 		new_items.add_child(item, true)
 		item.position = Vector2(i * 96 + 48, 48)
 		item.drag_signal.connect(_on_drag)
+		
+		item.randomize_type(prev_stage_difficulty)
 
 
-func open() -> void:
+func open(prev_stage_difficulty: String) -> void:
 	show()
 
 	for item in items.get_children():
 		item.show()
 	
-	_generate_items()
+	_generate_items(prev_stage_difficulty)
 
 
 func close() -> void:

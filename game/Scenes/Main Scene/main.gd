@@ -29,6 +29,7 @@ enum State {
 
 
 var current_state = State.Inventory
+var prev_stage_difficulty = "easy"
 
 
 # Called when the node enters the scene tree for the first time.
@@ -43,7 +44,7 @@ func _ready() -> void:
 	_enemy_2 = slot_enemy_2.get_child(0)
 	_enemy_3 = slot_enemy_3.get_child(0)
 	
-	inventory.open()
+	inventory.open(prev_stage_difficulty)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -78,6 +79,7 @@ func _on_stage_type_selected(type: String) -> void:
 	
 	map.hide()
 	
+	prev_stage_difficulty = type
 	current_state = State.TurnPlayer
 	world.show()
 	
@@ -127,7 +129,7 @@ func _run_player_turn() -> void:
 	else:
 		world.hide()
 		current_state = State.Inventory
-		inventory.open()
+		inventory.open(prev_stage_difficulty)
 		return
 	
 	if _player.is_alive:
