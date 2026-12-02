@@ -86,6 +86,7 @@ func _on_stage_type_selected(type: String) -> void:
 
 func _on_player_died() -> void:
 	print("deadge")
+	await get_tree().create_timer(1).timeout
 	world.hide()
 	menu_game_over.show()
 
