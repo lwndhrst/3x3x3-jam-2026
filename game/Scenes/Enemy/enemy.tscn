@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://drhkcd78218ty"]
 
 [ext_resource type="Script" uid="uid://bh683ekxfid67" path="res://Scenes/Enemy/enemy.gd" id="1_mw074"]
-[ext_resource type="SpriteFrames" uid="uid://cb4jy7hukoc1s" path="res://Sprites/Enemies/Skellies/Skuber The Twins/SkuberTheTwinsSpriteFrames.tres" id="2_nvvbs"]
+[ext_resource type="SpriteFrames" uid="uid://budqvk2nvijuf" path="res://Sprites/Enemies/Skellies/Sculby/SculbySpriteFrames.tres" id="2_nvvbs"]
 
 [sub_resource type="Gradient" id="Gradient_htcer"]
 interpolation_mode = 1
@@ -20,7 +20,7 @@ script = ExtResource("1_mw074")
 [node name="Animation" type="Node2D" parent="." unique_id=1494392833]
 
 [node name="EnemyBody" type="AnimatedSprite2D" parent="Animation" unique_id=505049627]
-position = Vector2(0, -18)
+position = Vector2(0, -3)
 sprite_frames = ExtResource("2_nvvbs")
 autoplay = "default"
 

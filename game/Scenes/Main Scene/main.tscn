@@ -54,7 +54,6 @@ metadata/_edit_horizontal_guides_ = [234.0]
 metadata/_edit_vertical_guides_ = [100.0, 540.0]
 
 [node name="World" type="Node2D" parent="." unique_id=695158433]
-visible = false
 
 [node name="Terrain" type="Node2D" parent="World" unique_id=155928170]
 z_index = -3
@@ -74,12 +73,12 @@ process_material = SubResource("ParticleProcessMaterial_bvd32")
 
 [node name="BGOverlay" type="Sprite2D" parent="World/Terrain" unique_id=523601119]
 z_index = -1
-position = Vector2(322, 160)
+position = Vector2(320, 160)
 texture = ExtResource("1_18di2")
 
 [node name="BG1" type="Sprite2D" parent="World/Terrain" unique_id=360524397]
 z_index = -2
-position = Vector2(322, 160)
+position = Vector2(320, 160)
 texture = ExtResource("2_lmt48")
 
 [node name="Slot1" type="Node2D" parent="World" unique_id=1246749705]
@@ -98,7 +97,7 @@ texture_over = ExtResource("5_j4e7m")
 texture_progress = ExtResource("6_g5fwm")
 
 [node name="Slot2" type="Node2D" parent="World" unique_id=2081318733]
-position = Vector2(540, 234)
+position = Vector2(365, 234)
 script = ExtResource("3_oqes1")
 
 [node name="Enemy" parent="World/Slot2" unique_id=1613247634 instance=ExtResource("4_vjhtc")]
@@ -113,7 +112,7 @@ texture_over = ExtResource("9_bvd32")
 texture_progress = ExtResource("10_6sxxr")
 
 [node name="Slot3" type="Node2D" parent="World" unique_id=1182893906]
-position = Vector2(451, 222)
+position = Vector2(469, 234)
 script = ExtResource("3_oqes1")
 
 [node name="Enemy" parent="World/Slot3" unique_id=1195637265 instance=ExtResource("4_vjhtc")]
@@ -128,7 +127,7 @@ texture_over = ExtResource("9_bvd32")
 texture_progress = ExtResource("10_6sxxr")
 
 [node name="Slot4" type="Node2D" parent="World" unique_id=42656448]
-position = Vector2(629, 250)
+position = Vector2(572, 234)
 script = ExtResource("3_oqes1")
 
 [node name="Enemy" parent="World/Slot4" unique_id=952328651 instance=ExtResource("4_vjhtc")]
@@ -145,6 +144,7 @@ texture_progress = ExtResource("10_6sxxr")
 [node name="UI" type="Node" parent="." unique_id=1736087450]
 
 [node name="Inventory" parent="UI" unique_id=2058924640 instance=ExtResource("5_oqes1")]
+visible = false
 position = Vector2(160, 160)
 
 [node name="Map" parent="UI" unique_id=855184281 instance=ExtResource("13_bvd32")]

@@ -8,7 +8,6 @@ signal stage_type_selected(type:String)
 @onready var column_5: Control = $Column5
 @onready var column_6: Control = $Column6
 
-var current_column : String = "Column1"
 var current_stage : String = "1-1"
 
 var texture_dict : Dictionary = {
