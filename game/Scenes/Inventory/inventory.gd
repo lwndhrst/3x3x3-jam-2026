@@ -124,6 +124,7 @@ func _on_drag(item: Node2D) -> void:
 			var cell_coords = prev_cell_coords + coords
 			if !(cell_coords.x < 0 or cell_coords.x >= GRID_SIZE.x or cell_coords.y < 0 or cell_coords.y >= GRID_SIZE.y):
 				grid_occupation[_coords_to_array_index(prev_cell_coords + coords)] = false
+				sound.play_sound("UI_item_pickup","None")
 	
 	# snap to grid on drag finish
 	elif !item.dragging:
@@ -131,7 +132,7 @@ func _on_drag(item: Node2D) -> void:
 		if !_validate_target_position(target_cell_coords, item.occupied_coords):
 			print("resetting item to original position")
 			item.global_position = item.global_position_before_drag
-			
+			sound.play_sound("UI_item_fail","None")
 			# mark previous item cells as occupied if reset
 			var prev_cell_coords = floor(to_local(item.global_position_before_drag + GRID_OFFSET) / CELL_SIZE)
 			for coords in item.occupied_coords:
@@ -145,11 +146,12 @@ func _on_drag(item: Node2D) -> void:
 			item.is_new = false
 			new_items.remove_child(item)
 			items.add_child(item, true)
-			
+			sound.play_sound("UI_item_success","None")
 			# remove other new items as the player is only allowed to pick one
 			for other_item in new_items.get_children():
 				new_items.remove_child(other_item)
 				other_item.queue_free()
+				
 		
 		item.global_position = target_cell_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
 		for coords in item.occupied_coords:

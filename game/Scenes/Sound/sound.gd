@@ -13,6 +13,9 @@ var sound_dict : Dictionary = {
 	"Attack":"uid://dnpxk85k4d7m8",
 	"Defend":"uid://c7if4o56b2nxs",
 	"Death":"uid://dgxyo6v25tejn",
+	"UI_item_fail":"uid://b73yxd16jjene",
+	"UI_item_succeed":"uid://by1bi5wpjgfig",
+	"UI_item_pickup":"uid://ctod0eqlb84w1",
 }
 
 
