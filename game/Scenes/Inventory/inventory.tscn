@@ -34,4 +34,5 @@ texture_normal = ExtResource("3_evvmy")
 texture_pressed = ExtResource("4_s8uyb")
 texture_hover = ExtResource("5_nffyk")
 
+[connection signal="mouse_entered" from="ContinueButton" to="." method="_on_continue_button_mouse_entered"]
 [connection signal="pressed" from="ContinueButton" to="." method="_on_continue_button_pressed"]

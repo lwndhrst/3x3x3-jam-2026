@@ -3,7 +3,7 @@ extends Node2D
 
 signal continue_signal
 
-
+@onready var sound: Node = $"../../Sound"
 @onready var items: Node = $Items
 @onready var new_items: Node2D = $NewItems
 
@@ -165,3 +165,9 @@ func _on_drag(item: Node2D) -> void:
 
 func _on_continue_button_pressed() -> void:
 	emit_signal("continue_signal")
+	sound.play_sound("UI_press","None")
+
+func _on_continue_button_mouse_entered() -> void:
+	sound.play_sound("UI_hover","None")
+	print("hovered")
+	pass # Replace with function body.

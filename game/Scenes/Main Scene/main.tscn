@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://d1dn217rkoqkv" path="res://Scenes/Map/map.tscn" id="13_bvd32"]
 [ext_resource type="PackedScene" uid="uid://f7i184wxntxi" path="res://Scenes/Menu/GameOver.tscn" id="14_6sxxr"]
 [ext_resource type="Script" uid="uid://1ab1xt7nuln0" path="res://Scenes/Sound/sound.gd" id="15_arijm"]
+[ext_resource type="AudioStream" uid="uid://ctod0eqlb84w1" path="res://SFX/plop.wav" id="16_u3ujb"]
 
 [sub_resource type="Curve" id="Curve_2r00m"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -183,6 +184,9 @@ script = ExtResource("15_arijm")
 [node name="GlobalStream" type="AudioStreamPlayer" parent="Sound" unique_id=1659080022]
 
 [node name="UIStream" type="AudioStreamPlayer" parent="Sound" unique_id=356775405]
+stream = ExtResource("16_u3ujb")
+volume_db = -14.959
+bus = &"SFX"
 
 [node name="PlayerStream" type="AudioStreamPlayer2D" parent="Sound" unique_id=517576227]
 position = Vector2(100, 234)
