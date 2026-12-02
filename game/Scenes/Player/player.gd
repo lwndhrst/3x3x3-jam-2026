@@ -3,7 +3,7 @@ extends Node2D
 
 signal player_died
 
-
+@onready var sound: Node = $"../../../Sound"
 @onready var animation: Node2D = $Animation
 @onready var player_body: AnimatedSprite2D = $Animation/PlayerBody
 @onready var slot_hp: TextureProgressBar = $"../SlotHP"
@@ -49,7 +49,8 @@ func get_attacked(duration:float = 0.2):
 	tween2.tween_property(player_body,"visible",true,0.08)
 	tween2.tween_property(player_body,"visible",false,0.08)
 	tween2.tween_property(player_body,"visible",true,0.08)
-	
+	sound.play_sound("Defend","Player")
+
 
 func attack(duration:float = 0.2):
 	var tween : Tween = create_tween()
@@ -57,6 +58,7 @@ func attack(duration:float = 0.2):
 	tween.tween_interval(duration)
 	tween.tween_property(player_body,"position",Vector2(0,0),0.1).set_trans(Tween.TRANS_BOUNCE)
 	resize(0.2,true,0.2)
+	sound.play_sound("Attack","Player")
 
 func resize(time:float = 0.2, up:bool = true, amount: float = 0.1) -> void:
 	var tween : Tween = create_tween()

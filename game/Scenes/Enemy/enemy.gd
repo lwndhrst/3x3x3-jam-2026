@@ -1,6 +1,6 @@
 extends Node2D
 
-
+@onready var sound: Node = $"../../../Sound"
 @onready var animation: Node2D = $Animation
 @onready var enemy_body: AnimatedSprite2D = $Animation/EnemyBody
 var slot_hp: TextureProgressBar
@@ -107,6 +107,13 @@ func get_attacked(duration:float = 0.2):
 	tween2.tween_property(enemy_body,"visible",true,0.08)
 	tween2.tween_property(enemy_body,"visible",false,0.08)
 	tween2.tween_property(enemy_body,"visible",true,0.08)
+	match get_parent().name:
+		"Slot2":
+			sound.play_sound("Defend","Enemy1")
+		"Slot3":
+			sound.play_sound("Defend","Enemy2")
+		"Slot4":
+			sound.play_sound("Defend","Enemy3")
 
 func attack(duration:float = 0.2):
 	var tween : Tween = create_tween()
@@ -114,6 +121,13 @@ func attack(duration:float = 0.2):
 	tween.tween_interval(duration)
 	tween.tween_property(enemy_body,"position",Vector2(0,0),0.1).set_trans(Tween.TRANS_BOUNCE)
 	resize(0.2,true,0.2)
+	match get_parent().name:
+		"Slot2":
+			sound.play_sound("Attack","Enemy1")
+		"Slot3":
+			sound.play_sound("Attack","Enemy2")
+		"Slot4":
+			sound.play_sound("Attack","Enemy3")
 
 func resize(time:float = 0.2, up:bool = true, amount: float = 0.1) -> void:
 	var tween : Tween = create_tween()
