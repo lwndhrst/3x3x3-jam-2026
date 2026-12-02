@@ -166,7 +166,5 @@ func _on_drag(item: Node2D) -> void:
 		# print(grid_occupation)
 
 
-func _on_continue_button_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			emit_signal("continue_signal")
+func _on_continue_button_pressed() -> void:
+	emit_signal("continue_signal")

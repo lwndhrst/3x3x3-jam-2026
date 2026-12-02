@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cwgi7l77d86gy" path="res://Scenes/Inventory/inventory.gd" id="1_lfv3a"]
 [ext_resource type="Texture2D" uid="uid://bctebn80lht81" path="res://Sprites/Inventory/grid.png" id="2_de3ro"]
-[ext_resource type="Texture2D" uid="uid://dix11y4jbcgqv" path="res://Sprites/Inventory/Items/placeholder_3x1.png" id="3_ck35p"]
+[ext_resource type="Texture2D" uid="uid://ds87dc320gh7d" path="res://Sprites/Buttons/button_continue_normal.png" id="3_evvmy"]
+[ext_resource type="Texture2D" uid="uid://cu637m8sfptu0" path="res://Sprites/Buttons/button_continue_pressed.png" id="4_s8uyb"]
+[ext_resource type="Texture2D" uid="uid://c6yi6b5n7dyys" path="res://Sprites/Buttons/button_continue_hover.png" id="5_nffyk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ofg4"]
 size = Vector2(92, 28)
@@ -18,18 +20,18 @@ shape = SubResource("RectangleShape2D_2ofg4")
 [node name="Sprite2D" type="Sprite2D" parent="Grid" unique_id=1047456471]
 texture = ExtResource("2_de3ro")
 
-[node name="ContinueButton" type="Area2D" parent="." unique_id=1562935745]
-position = Vector2(410, 125)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ContinueButton" unique_id=1961239143]
-shape = SubResource("RectangleShape2D_2ofg4")
-
-[node name="Sprite2D" type="Sprite2D" parent="ContinueButton" unique_id=867959424]
-texture = ExtResource("3_ck35p")
-
 [node name="Items" type="Node" parent="." unique_id=1925097816]
 
 [node name="NewItems" type="Node2D" parent="." unique_id=2034922385]
 position = Vector2(160, -128)
 
-[connection signal="input_event" from="ContinueButton" to="." method="_on_continue_button_input_event"]
+[node name="ContinueButton" type="TextureButton" parent="." unique_id=2050630791]
+offset_left = 320.0
+offset_top = 100.0
+offset_right = 448.0
+offset_bottom = 132.0
+texture_normal = ExtResource("3_evvmy")
+texture_pressed = ExtResource("4_s8uyb")
+texture_hover = ExtResource("5_nffyk")
+
+[connection signal="pressed" from="ContinueButton" to="." method="_on_continue_button_pressed"]

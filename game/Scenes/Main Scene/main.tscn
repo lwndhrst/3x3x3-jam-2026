@@ -54,6 +54,7 @@ metadata/_edit_horizontal_guides_ = [234.0]
 metadata/_edit_vertical_guides_ = [100.0, 540.0]
 
 [node name="World" type="Node2D" parent="." unique_id=695158433]
+visible = false
 
 [node name="Terrain" type="Node2D" parent="World" unique_id=155928170]
 z_index = -3
@@ -144,7 +145,6 @@ texture_progress = ExtResource("10_6sxxr")
 [node name="UI" type="Node" parent="." unique_id=1736087450]
 
 [node name="Inventory" parent="UI" unique_id=2058924640 instance=ExtResource("5_oqes1")]
-visible = false
 position = Vector2(160, 160)
 
 [node name="Map" parent="UI" unique_id=855184281 instance=ExtResource("13_bvd32")]
