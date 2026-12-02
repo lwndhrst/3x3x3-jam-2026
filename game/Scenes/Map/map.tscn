@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://d1dn217rkoqkv"]
 
 [ext_resource type="Script" uid="uid://c2et1u23cdyc8" path="res://Scenes/Map/map.gd" id="1_xtf6f"]
+[ext_resource type="Texture2D" uid="uid://bugj6syqosw2c" path="res://Sprites/Map/Easy/Easy1.png" id="2_anho1"]
+[ext_resource type="Texture2D" uid="uid://cdeuh3qtrwwq4" path="res://Sprites/Map/Map.png" id="2_xdmry"]
+[ext_resource type="Texture2D" uid="uid://fs2drdovd5lu" path="res://Sprites/Map/Easy/Easy4.png" id="3_fyo8k"]
+[ext_resource type="Texture2D" uid="uid://bjhar8trn58wl" path="res://Sprites/Map/Easy/Easy2.png" id="4_eu35m"]
+[ext_resource type="Texture2D" uid="uid://cdxp3dm8ueu6v" path="res://Sprites/Map/Easy/Easy3.png" id="5_oydqy"]
+[ext_resource type="Texture2D" uid="uid://lqdaeycdvf5n" path="res://Sprites/Map/Hard/Hard1.png" id="6_t6lfb"]
+[ext_resource type="Texture2D" uid="uid://cl87g770yr73a" path="res://Sprites/Map/Hard/Hard4.png" id="7_xdmry"]
+[ext_resource type="Texture2D" uid="uid://c878udtf3e4rj" path="res://Sprites/Map/Hard/Hard2.png" id="8_l00y7"]
+[ext_resource type="Texture2D" uid="uid://wyhroxx3do42" path="res://Sprites/Map/Hard/Hard3.png" id="9_qtk15"]
 
 [sub_resource type="Gradient" id="Gradient_buovh"]
 offsets = PackedFloat32Array(0.6388889, 0.6840278)
@@ -15,185 +24,187 @@ fill_from = Vector2(0.5, 0.5)
 
 [node name="Map" type="Node2D" unique_id=855184281]
 script = ExtResource("1_xtf6f")
-metadata/_edit_horizontal_guides_ = [160.0]
-metadata/_edit_vertical_guides_ = [320.0, 204.0]
+metadata/_edit_horizontal_guides_ = [160.0, 110.0, 207.0]
+metadata/_edit_vertical_guides_ = [320.0, 205.0, 272.0, 365.0, 435.0]
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1248638131]
-offset_left = 135.0
-offset_top = 57.0
-offset_right = 505.0
-offset_bottom = 263.0
-pivot_offset = Vector2(185, 103)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-color = Color(0.24705882, 0.5686275, 0.654902, 1)
+[node name="ColorRect" type="Sprite2D" parent="." unique_id=1770973739]
+position = Vector2(320, 160)
+texture = ExtResource("2_xdmry")
 
-[node name="Control" type="Control" parent="." unique_id=479103756]
+[node name="Column1" type="Control" parent="." unique_id=1822007723]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 12.0
+offset_right = 52.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="1-1 Start" type="TextureButton" parent="Column1" unique_id=726502967]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 144.0
+offset_right = 171.0
+offset_bottom = 176.0
+pivot_offset = Vector2(16, 16)
+texture_normal = ExtResource("2_anho1")
+texture_pressed = ExtResource("3_fyo8k")
+texture_hover = ExtResource("4_eu35m")
+texture_disabled = ExtResource("5_oydqy")
+
+[node name="Column2" type="Control" parent="." unique_id=479103756]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 135.0
 offset_top = 57.0
 offset_right = 505.0
 offset_bottom = 263.0
+mouse_filter = 2
 
-[node name="Column1" type="Control" parent="Control" unique_id=1110867306]
-custom_minimum_size = Vector2(370, 206)
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="TextureButton" type="TextureButton" parent="Control/Column1" unique_id=726502967]
+[node name="2-1" type="TextureButton" parent="Column2" unique_id=139828979]
 layout_mode = 0
-offset_left = 4.0
+offset_left = 54.0
+offset_top = 37.0
+offset_right = 86.0
+offset_bottom = 69.0
+pivot_offset = Vector2(16, 16)
+texture_normal = SubResource("GradientTexture2D_40ajd")
+
+[node name="2-2" type="TextureButton" parent="Column2" unique_id=1024281078]
+layout_mode = 0
+offset_left = 54.0
 offset_top = 87.0
-offset_right = 36.0
+offset_right = 86.0
 offset_bottom = 119.0
 pivot_offset = Vector2(16, 16)
 texture_normal = SubResource("GradientTexture2D_40ajd")
 
-[node name="Column2" type="Control" parent="Control" unique_id=2118564827]
-custom_minimum_size = Vector2(370, 206)
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="TextureButton2" type="TextureButton" parent="Control/Column2" unique_id=139828979]
+[node name="2-3" type="TextureButton" parent="Column2" unique_id=1219261825]
 layout_mode = 0
 offset_left = 54.0
-offset_top = 17.0
+offset_top = 134.0
 offset_right = 86.0
-offset_bottom = 49.0
+offset_bottom = 166.0
 pivot_offset = Vector2(16, 16)
 texture_normal = SubResource("GradientTexture2D_40ajd")
 
-[node name="TextureButton3" type="TextureButton" parent="Control/Column2" unique_id=1024281078]
-layout_mode = 0
-offset_left = 54.0
-offset_top = 86.0
-offset_right = 86.0
-offset_bottom = 118.0
-pivot_offset = Vector2(16, 16)
-texture_normal = SubResource("GradientTexture2D_40ajd")
-
-[node name="TextureButton4" type="TextureButton" parent="Control/Column2" unique_id=1219261825]
-layout_mode = 0
-offset_left = 54.0
-offset_top = 149.0
-offset_right = 86.0
-offset_bottom = 181.0
-pivot_offset = Vector2(16, 16)
-texture_normal = SubResource("GradientTexture2D_40ajd")
-
-[node name="Column3" type="Control" parent="Control" unique_id=1467801332]
-custom_minimum_size = Vector2(370, 206)
+[node name="Column3" type="Control" parent="." unique_id=723383557]
+layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 
-[node name="TextureButton5" type="TextureButton" parent="Control/Column3" unique_id=2119093364]
+[node name="3-1" type="TextureButton" parent="Column3" unique_id=2119093364]
 layout_mode = 0
-offset_left = 121.0
-offset_top = 17.0
-offset_right = 153.0
-offset_bottom = 49.0
+offset_left = 256.0
+offset_top = 94.0
+offset_right = 288.0
+offset_bottom = 126.0
 pivot_offset = Vector2(16, 16)
 texture_normal = SubResource("GradientTexture2D_40ajd")
 
-[node name="TextureButton6" type="TextureButton" parent="Control/Column3" unique_id=69988656]
+[node name="3-2" type="TextureButton" parent="Column3" unique_id=69988656]
 layout_mode = 0
-offset_left = 121.0
-offset_top = 86.0
-offset_right = 153.0
-offset_bottom = 118.0
+offset_left = 256.0
+offset_top = 144.0
+offset_right = 288.0
+offset_bottom = 176.0
 pivot_offset = Vector2(16, 16)
 texture_normal = SubResource("GradientTexture2D_40ajd")
 
-[node name="TextureButton7" type="TextureButton" parent="Control/Column3" unique_id=707539191]
+[node name="3-3" type="TextureButton" parent="Column3" unique_id=707539191]
 layout_mode = 0
-offset_left = 121.0
-offset_top = 149.0
-offset_right = 153.0
-offset_bottom = 181.0
+offset_left = 256.0
+offset_top = 191.0
+offset_right = 288.0
+offset_bottom = 223.0
 pivot_offset = Vector2(16, 16)
 texture_normal = SubResource("GradientTexture2D_40ajd")
 
-[node name="Column4" type="Control" parent="Control" unique_id=986271817]
-custom_minimum_size = Vector2(370, 206)
+[node name="Column4" type="Control" parent="." unique_id=871282892]
+layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 
-[node name="TextureButton8" type="TextureButton" parent="Control/Column4" unique_id=2015283807]
+[node name="4-1" type="TextureButton" parent="Column4" unique_id=2015283807]
 layout_mode = 0
-offset_left = 216.0
-offset_top = 17.0
-offset_right = 248.0
-offset_bottom = 49.0
+offset_left = 349.0
+offset_top = 94.0
+offset_right = 381.0
+offset_bottom = 126.0
 pivot_offset = Vector2(16, 16)
 texture_normal = SubResource("GradientTexture2D_40ajd")
 
-[node name="TextureButton9" type="TextureButton" parent="Control/Column4" unique_id=1939046694]
+[node name="4-2" type="TextureButton" parent="Column4" unique_id=1939046694]
 layout_mode = 0
-offset_left = 216.0
-offset_top = 86.0
-offset_right = 248.0
-offset_bottom = 118.0
+offset_left = 349.0
+offset_top = 144.0
+offset_right = 381.0
+offset_bottom = 176.0
 pivot_offset = Vector2(16, 16)
 texture_normal = SubResource("GradientTexture2D_40ajd")
 
-[node name="TextureButton10" type="TextureButton" parent="Control/Column4" unique_id=738359610]
+[node name="4-3" type="TextureButton" parent="Column4" unique_id=738359610]
 layout_mode = 0
-offset_left = 216.0
-offset_top = 149.0
-offset_right = 248.0
-offset_bottom = 181.0
+offset_left = 349.0
+offset_top = 191.0
+offset_right = 381.0
+offset_bottom = 223.0
 pivot_offset = Vector2(16, 16)
 texture_normal = SubResource("GradientTexture2D_40ajd")
 
-[node name="Column5" type="Control" parent="Control" unique_id=1110678170]
-custom_minimum_size = Vector2(370, 206)
+[node name="Column5" type="Control" parent="." unique_id=1704246489]
+layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 
-[node name="TextureButton11" type="TextureButton" parent="Control/Column5" unique_id=1769187412]
+[node name="5-1" type="TextureButton" parent="Column5" unique_id=1769187412]
 layout_mode = 0
-offset_left = 286.0
-offset_top = 17.0
-offset_right = 318.0
-offset_bottom = 49.0
+offset_left = 419.0
+offset_top = 94.0
+offset_right = 451.0
+offset_bottom = 126.0
 pivot_offset = Vector2(16, 16)
 texture_normal = SubResource("GradientTexture2D_40ajd")
 
-[node name="TextureButton12" type="TextureButton" parent="Control/Column5" unique_id=368761316]
+[node name="5-2" type="TextureButton" parent="Column5" unique_id=368761316]
 layout_mode = 0
-offset_left = 286.0
-offset_top = 86.0
-offset_right = 318.0
-offset_bottom = 118.0
+offset_left = 419.0
+offset_top = 144.0
+offset_right = 451.0
+offset_bottom = 176.0
 pivot_offset = Vector2(16, 16)
 texture_normal = SubResource("GradientTexture2D_40ajd")
 
-[node name="TextureButton13" type="TextureButton" parent="Control/Column5" unique_id=1620144668]
+[node name="5-3" type="TextureButton" parent="Column5" unique_id=1620144668]
 layout_mode = 0
-offset_left = 286.0
-offset_top = 149.0
-offset_right = 318.0
-offset_bottom = 181.0
+offset_left = 419.0
+offset_top = 191.0
+offset_right = 451.0
+offset_bottom = 223.0
 pivot_offset = Vector2(16, 16)
 texture_normal = SubResource("GradientTexture2D_40ajd")
 
-[node name="Column6" type="Control" parent="Control" unique_id=453906800]
-custom_minimum_size = Vector2(370, 206)
+[node name="Column6" type="Control" parent="." unique_id=853811474]
+layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
+offset_left = -8.0
+offset_right = 32.0
 offset_bottom = 40.0
+mouse_filter = 2
 
-[node name="TextureButton14" type="TextureButton" parent="Control/Column6" unique_id=151269402]
+[node name="6-1 Boss" type="TextureButton" parent="Column6" unique_id=151269402]
 layout_mode = 0
-offset_left = 332.0
-offset_top = 87.0
-offset_right = 364.0
-offset_bottom = 119.0
+offset_left = 465.0
+offset_top = 144.0
+offset_right = 497.0
+offset_bottom = 176.0
 pivot_offset = Vector2(16, 16)
-texture_normal = SubResource("GradientTexture2D_40ajd")
+texture_normal = ExtResource("6_t6lfb")
+texture_pressed = ExtResource("7_xdmry")
+texture_hover = ExtResource("8_l00y7")
+texture_disabled = ExtResource("9_qtk15")
