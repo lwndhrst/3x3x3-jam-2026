@@ -38,10 +38,17 @@ func _process(_delta: float) -> void:
 
 func get_attacked(duration:float = 0.2):
 	var tween : Tween = create_tween()
+	var tween2 : Tween = create_tween()
 	resize(0.2,false,0.2)
 	tween.tween_property(player_body,"position",Vector2(-10,0),0.1).set_trans(Tween.TRANS_BOUNCE)
 	tween.tween_interval(duration)
 	tween.tween_property(player_body,"position",Vector2(0,0),0.1).set_trans(Tween.TRANS_BOUNCE)
+	tween2.tween_property(player_body,"visible",false,0.08)
+	tween2.tween_property(player_body,"visible",true,0.08)
+	tween2.tween_property(player_body,"visible",false,0.08)
+	tween2.tween_property(player_body,"visible",true,0.08)
+	tween2.tween_property(player_body,"visible",false,0.08)
+	tween2.tween_property(player_body,"visible",true,0.08)
 	
 
 func attack(duration:float = 0.2):
