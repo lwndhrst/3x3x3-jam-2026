@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var animation: Node2D = $Animation
 @onready var enemy_body: AnimatedSprite2D = $Animation/EnemyBody
+var slot_hp: TextureProgressBar
 
 var enemy_types : Dictionary = {
 	"Baylic":"uid://cihuid37tre3p",
@@ -17,9 +18,30 @@ var all_enemies : Array = ["Baylic", "Latyn", "Syin", "Syin", "Seraciel", "Lesky
 var skelly_enemies : Array = ["Lesky", "Sculby", "Strubek", "Skuber the Twins"]
 var angel_enemies : Array = ["Baylic", "Latyn", "Syin", "Syin", "Seraciel"]
 var boss_enemies : Array = ["Skuber the Twins", "Seraciel"]
+
+
+# TODO: max health and damage by enemy type
+var max_health = 10
+var health = 10
+var is_alive = true
+var damage = 5
+
+
+func update_health(incoming_damage: int, incoming_healing: int = 0) -> void:
+	health = mini(health + incoming_healing, max_health)
+	health = maxi(health - incoming_damage, 0)
+	
+	slot_hp.value = health
+	
+	if health == 0:
+		is_alive = false
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	slot_hp = get_parent().get_child(1)
+	slot_hp.max_value = health
+	slot_hp.value = health
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

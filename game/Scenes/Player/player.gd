@@ -1,11 +1,34 @@
 extends Node2D
 
+
+signal player_died
+
+
 @onready var animation: Node2D = $Animation
 @onready var player_body: AnimatedSprite2D = $Animation/PlayerBody
+@onready var slot_hp: TextureProgressBar = $"../SlotHP"
+
+
+var max_health = 100
+var health = 100
+var is_alive = true
+
+
+func update_health(incoming_damage: int, incoming_healing: int = 0) -> void:
+	health = mini(health + incoming_healing, max_health)
+	health = maxi(health - incoming_damage, 0)
+	
+	slot_hp.value = health
+	
+	if health == 0:
+		is_alive = false
+		emit_signal("player_died")
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	slot_hp.max_value = max_health
+	slot_hp.value = health
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -16,14 +39,14 @@ func _process(_delta: float) -> void:
 func get_attacked(duration:float = 0.2):
 	var tween : Tween = create_tween()
 	resize(0.2,false,0.2)
-	tween.tween_property(player_body,"position",Vector2(10,0),0.1).set_trans(Tween.TRANS_BOUNCE)
+	tween.tween_property(player_body,"position",Vector2(-10,0),0.1).set_trans(Tween.TRANS_BOUNCE)
 	tween.tween_interval(duration)
 	tween.tween_property(player_body,"position",Vector2(0,0),0.1).set_trans(Tween.TRANS_BOUNCE)
 	
 
 func attack(duration:float = 0.2):
 	var tween : Tween = create_tween()
-	tween.tween_property(player_body,"position",Vector2(-10,0),0.1).set_trans(Tween.TRANS_BOUNCE)
+	tween.tween_property(player_body,"position",Vector2(10,0),0.1).set_trans(Tween.TRANS_BOUNCE)
 	tween.tween_interval(duration)
 	tween.tween_property(player_body,"position",Vector2(0,0),0.1).set_trans(Tween.TRANS_BOUNCE)
 	resize(0.2,true,0.2)
