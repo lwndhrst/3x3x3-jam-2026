@@ -1,6 +1,9 @@
 extends Node2D
 
 
+signal continue_signal
+
+
 @onready var items: Node = $Items
 
 
@@ -19,9 +22,19 @@ var symmetry_rotational = 0
 
 func _add_item() -> Node2D:
 	var item = ITEM.instantiate()
-	items.add_child(item)
+	items.add_child(item, true)
 	item.drag_signal.connect(_on_drag)
 	return item
+
+
+func hide_items() -> void:
+	for item in items.get_children():
+		item.hide()
+
+
+func show_items() -> void:
+	for item in items.get_children():
+		item.show()
 
 
 func _coords_to_array_index(coords: Vector2i) -> int:
@@ -134,3 +147,9 @@ func _on_drag(item: Node2D) -> void:
 		print("vertical symmetry:   %d" % symmetry_vertical)
 		
 		# print(grid_occupation)
+
+
+func _on_continue_button_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			emit_signal("continue_signal")

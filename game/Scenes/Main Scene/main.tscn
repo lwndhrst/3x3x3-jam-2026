@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://babai4s2org8f" path="res://Sprites/BG2/BG2Overlay.png" id="1_18di2"]
 [ext_resource type="Script" uid="uid://dw6dag3pl3b7l" path="res://Scenes/Slot1/slot_1.gd" id="1_ao0lg"]
+[ext_resource type="Script" uid="uid://d01s3vw7f0dxe" path="res://Scenes/Main Scene/main.gd" id="1_g5fwm"]
 [ext_resource type="PackedScene" uid="uid://d1w5ccem33kle" path="res://Scenes/Player/player.tscn" id="1_gka8t"]
 [ext_resource type="Texture2D" uid="uid://v47qscaj60k8" path="res://Sprites/BG2/BG2.png" id="2_lmt48"]
 [ext_resource type="Script" uid="uid://cc5c2dhh0hsel" path="res://Scenes/Slot2/slot_2.gd" id="3_oqes1"]
@@ -47,6 +48,7 @@ scale_curve = SubResource("CurveTexture_g5fwm")
 color = Color(0.47843137, 0.9372549, 0.9254902, 1)
 
 [node name="Main" type="Node" unique_id=967733868]
+script = ExtResource("1_g5fwm")
 metadata/_edit_horizontal_guides_ = [234.0]
 metadata/_edit_vertical_guides_ = [100.0, 540.0]
 
