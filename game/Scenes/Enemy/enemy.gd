@@ -54,8 +54,8 @@ func resize(time:float = 0.2, up:bool = true, amount: float = 0.1) -> void:
 	var tween : Tween = create_tween()
 	match up:
 		true:
-			tween.tween_property(animation,"scale",Vector2(1.0+amount,1.0+amount),time/2)
+			tween.tween_property(animation,"scale",Vector2(1.0+amount,1.0+amount),time/2).set_trans(Tween.TRANS_BOUNCE)
 			tween.tween_property(animation,"scale",Vector2(1.0,1.0),time/2)
 		false:
-			tween.tween_property(animation,"scale",Vector2(1.0-amount,1.0-amount),time/2)
+			tween.tween_property(animation,"scale",Vector2(1.0-amount,1.0-amount),time/2).set_trans(Tween.TRANS_BOUNCE)
 			tween.tween_property(animation,"scale",Vector2(1.0,1.0),time/2)
