@@ -16,10 +16,17 @@ var enemy_types : Dictionary = {
 }
 var all_enemies : Array = ["Baylic", "Latyn", "Syin", "Syin", "Seraciel", "Lesky", "Sculby", "Strubek", "Skuber the Twins"]
 var skelly_enemies : Array = ["Lesky", "Sculby", "Strubek", "Skuber the Twins"]
-var angel_enemies : Array = ["Baylic", "Latyn", "Syin", "Syin", "Seraciel"]
+var angel_enemies : Array = ["Baylic", "Latyn", "Syin", "Seraciel"]
 var boss_enemies : Array = ["Skuber the Twins", "Seraciel"]
-
-
+#Easy
+var easy_skelly_enemies : Array = ["Lesky", "Sculby"]
+var normal_skelly_enemies : Array = ["Sculby", "Strubek"]
+#Normal
+var easy_angel_enemies : Array = ["Latyn", "Syin"]
+var normal_angel_enemies : Array = ["Baylic", "Latyn"]
+#Boss
+var skelly_boss : Array = ["Skuber the Twins"]
+var angel_boss : Array = ["Seraciel"]
 # TODO: max health and damage by enemy type
 var max_health = 10
 var health = 10
@@ -46,11 +53,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("ui_accept"):
-		attack()
 	pass
-	#if Input.is_action_just_pressed("ui_accept"):
-		#change_enemy_to(all_enemies.pick_random())
 
 func change_enemy_to(enemy_name:String):
 	enemy_body.sprite_frames = load(enemy_types.get(enemy_name))
