@@ -7,6 +7,34 @@
 [ext_resource type="Texture2D" uid="uid://bcs5sq4qra80e" path="res://Sprites/Buttons/button_quit_normal.png" id="5_0nor7"]
 [ext_resource type="Texture2D" uid="uid://rq5h3u7e7pod" path="res://Sprites/Buttons/button_quit_pressed.png" id="6_828jk"]
 [ext_resource type="Texture2D" uid="uid://cpc5h6v6k543p" path="res://Sprites/Buttons/button_quit_hover.png" id="7_syprg"]
+[ext_resource type="PackedScene" uid="uid://cocn7ql3xaupj" path="res://Scenes/Wife/cute_wife.tscn" id="8_ykvod"]
+[ext_resource type="Texture2D" uid="uid://b728ip6lcblyf" path="res://Sprites/Player/Body/Idle/Player1.png" id="9_syprg"]
+[ext_resource type="Texture2D" uid="uid://1b5w6uvr7e42" path="res://Sprites/Player/Body/Idle/Player2.png" id="10_lplmr"]
+[ext_resource type="Texture2D" uid="uid://b1s5qewgaoxd4" path="res://Sprites/Player/Body/Idle/Player3.png" id="11_5exbe"]
+[ext_resource type="Texture2D" uid="uid://bk7c8c5jd71su" path="res://Sprites/Player/Body/Idle/Player4.png" id="12_jmrtg"]
+[ext_resource type="SpriteFrames" uid="uid://bup8ubmt1nhru" path="res://Sprites/Enemies/Skellies/Skeletor/SkeletorSpriteFrames.tres" id="13_lplmr"]
+[ext_resource type="SpriteFrames" uid="uid://dr3rigad5k4ia" path="res://Sprites/Enemies/Bats/Seraciel/SeracielSpriteFrames.tres" id="14_5exbe"]
+[ext_resource type="SpriteFrames" uid="uid://dldiihm5oe8pt" path="res://Sprites/Enemies/Bats/Latyn/LatynSpriteFrames.tres" id="15_jmrtg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2ofg4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_syprg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_lplmr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_5exbe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_jmrtg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="MainMenu" type="Node2D" unique_id=2093154912]
 
@@ -32,3 +60,33 @@ texture_hover = ExtResource("7_syprg")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=429399502]
 position = Vector2(320, 40)
 texture = ExtResource("1_a2ivp")
+
+[node name="CuteWife" parent="." unique_id=582145372 instance=ExtResource("8_ykvod")]
+position = Vector2(184.87, 251.17499)
+
+[node name="WifeSprite" parent="CuteWife" index="0" unique_id=1941422994]
+scale = Vector2(-1, 1)
+
+[node name="Player" type="AnimatedSprite2D" parent="." unique_id=1102851665]
+position = Vector2(106, 223)
+sprite_frames = SubResource("SpriteFrames_2ofg4")
+autoplay = "default"
+
+[node name="Skeletor" type="AnimatedSprite2D" parent="." unique_id=565784693]
+position = Vector2(501, 242)
+sprite_frames = ExtResource("13_lplmr")
+autoplay = "default"
+
+[node name="Seraciel" type="AnimatedSprite2D" parent="." unique_id=1911200476]
+z_index = -1
+position = Vector2(563, 146)
+scale = Vector2(2.0833333, 2.0833333)
+sprite_frames = ExtResource("14_5exbe")
+autoplay = "default"
+
+[node name="Latyn" type="AnimatedSprite2D" parent="." unique_id=1916126993]
+position = Vector2(539, 273)
+sprite_frames = ExtResource("15_jmrtg")
+autoplay = "default"
+
+[editable path="CuteWife"]

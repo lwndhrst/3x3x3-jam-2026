@@ -324,6 +324,7 @@ offset_top = 62.0
 offset_right = 30.0
 offset_bottom = 81.0
 value = 100.0
+texture_under = ExtResource("51_idgu1")
 texture_over = ExtResource("9_bvd32")
 texture_progress = ExtResource("10_6sxxr")
 
@@ -339,6 +340,7 @@ offset_top = 62.0
 offset_right = 30.0
 offset_bottom = 81.0
 value = 100.0
+texture_under = ExtResource("51_idgu1")
 texture_over = ExtResource("9_bvd32")
 texture_progress = ExtResource("10_6sxxr")
 
@@ -367,6 +369,7 @@ color = Color(0.07450981, 0.20392157, 0.2784314, 1)
 [node name="Menu" type="Node2D" parent="UI" unique_id=631048746]
 
 [node name="MainMenu" parent="UI/Menu" unique_id=2093154912 instance=ExtResource("56_idgu1")]
+visible = false
 
 [node name="GameOver" parent="UI/Menu" unique_id=462142069 instance=ExtResource("14_6sxxr")]
 visible = false
