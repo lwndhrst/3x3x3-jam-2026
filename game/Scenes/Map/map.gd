@@ -29,7 +29,28 @@ var easy_array : Array
 var normal_array : Array 
 var boss_array : Array = ["6-1"]
 
+
 func _ready() -> void:
+	for child in column_1.get_children():
+		child.pressed.connect(is_pressed.bind(child))
+		easy_array.append(str(child.name))
+	
+	for child in column_2.get_children():
+		child.pressed.connect(is_pressed.bind(child))
+	
+	for child in column_3.get_children():
+		child.pressed.connect(is_pressed.bind(child))
+	
+	for child in column_4.get_children():
+		child.pressed.connect(is_pressed.bind(child))
+	
+	for child in column_5.get_children():
+		child.pressed.connect(is_pressed.bind(child))
+	
+	for child in column_6.get_children():
+		child.pressed.connect(is_pressed.bind(child))
+		boss_array.append(str(child.name))
+	
 	randomize_difficulties()
 	print(easy_array)
 	print(normal_array)
@@ -49,9 +70,9 @@ func check_diff(stage:String) -> String:
 
 
 func randomize_difficulties():
-	for child in column_1.get_children():
-		easy_array.append(str(child.name))
-		child.pressed.connect(is_pressed.bind(child))
+	easy_array = easy_array.slice(0, 1)
+	normal_array.clear()
+	
 	for child in column_2.get_children():
 		var rando = randi_range(0, 3)
 		match rando:
@@ -79,7 +100,6 @@ func randomize_difficulties():
 				child.texture_hover = load(texture_dict.get("Normal2"))
 				child.texture_disabled = load(texture_dict.get("Normal3"))
 				normal_array.append(str(child.name))
-		child.pressed.connect(is_pressed.bind(child))
 	for child in column_3.get_children():
 		var rando = randi_range(0, 2)
 		match rando:
@@ -101,7 +121,6 @@ func randomize_difficulties():
 				child.texture_hover = load(texture_dict.get("Normal2"))
 				child.texture_disabled = load(texture_dict.get("Normal3"))
 				normal_array.append(str(child.name))
-		child.pressed.connect(is_pressed.bind(child))
 	for child in column_4.get_children():
 		var rando = randi_range(1, 2)
 		match rando:
@@ -117,7 +136,6 @@ func randomize_difficulties():
 				child.texture_hover = load(texture_dict.get("Normal2"))
 				child.texture_disabled = load(texture_dict.get("Normal3"))
 				normal_array.append(str(child.name))
-		child.pressed.connect(is_pressed.bind(child))
 	for child in column_5.get_children():
 		var rando = randi_range(0, 2)
 		match rando:
@@ -139,10 +157,8 @@ func randomize_difficulties():
 				child.texture_hover = load(texture_dict.get("Normal2"))
 				child.texture_disabled = load(texture_dict.get("Normal3"))
 				normal_array.append(str(child.name))
-		child.pressed.connect(is_pressed.bind(child))
-	for child in column_6.get_children():
-		boss_array.append(str(child.name))
-		child.pressed.connect(is_pressed.bind(child))
+
+
 func re_enable_all():
 	for stage in column_2.get_children():
 		stage.disabled = false
@@ -220,6 +236,7 @@ func is_pressed(button):
 		"Column6":
 			disable_column(6)
 			enable_column(1)
+	
 	#signals
 	if easy_array.has(button.name):
 		emit_signal("stage_type_selected","easy")

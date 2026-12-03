@@ -31,6 +31,8 @@ enum State {
 
 var current_state = State.Inventory
 var prev_stage_difficulty = "easy"
+var current_floor = 0
+var is_boss_fight = false
 
 
 # Called when the node enters the scene tree for the first time.
@@ -45,9 +47,10 @@ func _ready() -> void:
 	_enemy_2 = slot_enemy_2.get_child(0)
 	_enemy_3 = slot_enemy_3.get_child(0)
 	
-	story.animation_finished.connect(_on_intro_cutscene_finished)
-	story.show()
-	story.play("default")
+	# story.animation_finished.connect(_on_intro_cutscene_finished)
+	# story.show()
+	# story.play("default")
+	_on_intro_cutscene_finished()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -68,22 +71,34 @@ func _on_inventory_continue() -> void:
 
 
 func _on_stage_type_selected(type: String) -> void:
-	match type:
-		"easy":
-			_enemy_1.change_enemy_to(_enemy_1.easy_skelly_enemies.pick_random())
-			_enemy_2.change_enemy_to(_enemy_1.easy_skelly_enemies.pick_random())
-			_enemy_3.change_enemy_to(_enemy_1.easy_skelly_enemies.pick_random())
-			pass
-		"normal":
-			_enemy_1.change_enemy_to(_enemy_1.normal_skelly_enemies.pick_random())
-			_enemy_2.change_enemy_to(_enemy_1.normal_skelly_enemies.pick_random())
-			_enemy_3.change_enemy_to(_enemy_1.normal_skelly_enemies.pick_random())
-			pass
-		"boss":
-			_enemy_1.change_enemy_to(_enemy_1.easy_skelly_enemies.pick_random())
-			_enemy_2.change_enemy_to(_enemy_1.normal_skelly_enemies.pick_random())
-			_enemy_3.change_enemy_to(_enemy_1.skelly_boss.pick_random())
-			pass
+	var enemy_pools = [
+		{ # floor 0
+			"easy": _enemy_1.easy_skelly_enemies,
+			"normal": _enemy_1.normal_skelly_enemies,
+			"boss": _enemy_1.skelly_boss,
+		},
+		{ # floor 1
+			"easy": _enemy_1.easy_angel_enemies,
+			"normal": _enemy_1.normal_angel_enemies,
+			"boss": _enemy_1.angel_boss,
+		},
+		{ # floor 2
+			"easy": _enemy_1.boss_enemies,
+			"normal": _enemy_1.boss_enemies,
+			"boss": _enemy_1.boss_enemies,
+		},
+	]
+	
+	if type == "boss":
+		_enemy_1.change_enemy_to(enemy_pools[current_floor]["easy"].pick_random())
+		_enemy_2.change_enemy_to(enemy_pools[current_floor]["normal"].pick_random())
+		_enemy_3.change_enemy_to(enemy_pools[current_floor]["boss"].pick_random())
+		is_boss_fight = true
+	else:
+		_enemy_1.change_enemy_to(enemy_pools[current_floor][type].pick_random())
+		_enemy_2.change_enemy_to(enemy_pools[current_floor][type].pick_random())
+		_enemy_3.change_enemy_to(enemy_pools[current_floor][type].pick_random())
+		is_boss_fight = false
 	
 	map.hide()
 	
@@ -135,6 +150,21 @@ func _run_player_turn() -> void:
 			await get_tree().create_timer(1).timeout
 	else:
 		world.hide()
+		
+		if is_boss_fight:
+			if current_floor == 1:
+				# player won, play cutscene
+				world.hide()
+				story.show()
+				story.play("win")
+				
+				# TODO: play again screen or smth
+				return
+			
+			map.randomize_difficulties()
+			current_floor += 1
+			is_boss_fight = false
+		
 		current_state = State.Inventory
 		inventory.open(prev_stage_difficulty)
 		return

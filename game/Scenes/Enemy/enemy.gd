@@ -20,8 +20,8 @@ var skelly_enemies : Array = ["Lesky", "Sculby", "Strubek", "Skuber the Twins"]
 var angel_enemies : Array = ["Baylic", "Latyn", "Syin", "Seraciel"]
 var boss_enemies : Array = ["Skuber the Twins", "Seraciel"]
 #Easy
-var easy_skelly_enemies : Array = ["Lesky"]
-var normal_skelly_enemies : Array = ["Sculby", "Strubek"]
+var easy_skelly_enemies : Array = ["Sculby"]
+var normal_skelly_enemies : Array = ["Lesky", "Strubek"]
 #Normal
 var easy_angel_enemies : Array = ["Syin"]
 var normal_angel_enemies : Array = ["Baylic", "Latyn"]
@@ -31,14 +31,28 @@ var angel_boss : Array = ["Seraciel"]
 
 
 var max_health_dict : Dictionary = {
-	"Lesky": 10,
-	"Syin": 10,
-	"Sculby": 15,
-	"Strubek": 20,
-	"Baylic": 15,
-	"Latyn": 20,
-	"Seraciel": 50,
+	"Sculby": 10,
+	"Lesky": 20,
+	"Strubek": 15,
 	"Skuber the Twins": 80,
+	
+	"Syin": 20,
+	"Baylic": 30,
+	"Latyn": 40,
+	"Seraciel": 160,
+}
+
+
+var damage_dict : Dictionary = {
+	"Sculby": 2,
+	"Lesky": 4,
+	"Strubek": 6,
+	"Skuber the Twins": 16,
+	
+	"Syin": 4,
+	"Baylic": 8,
+	"Latyn": 8,
+	"Seraciel": 24,
 }
 
 
@@ -46,7 +60,7 @@ var max_health_dict : Dictionary = {
 var max_health = 0
 var health = 0
 var is_alive = false
-var damage = 5
+var damage = 1
 
 
 func update_health(incoming_damage: int, incoming_healing: int = 0) -> void:
@@ -90,6 +104,8 @@ func change_enemy_to(enemy_name: String = "None") -> void:
 	health = max_health
 	slot_hp.max_value = max_health
 	slot_hp.value = max_health
+	
+	damage = damage_dict[enemy_name]
 	
 	is_alive = true
 
