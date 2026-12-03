@@ -1,6 +1,7 @@
 extends Node
 
 
+@onready var story: AnimatedSprite2D = $Story
 @onready var inventory: Node2D = $UI/Inventory
 @onready var map: Node2D = $UI/Map
 @onready var world: Node2D = $World
@@ -44,12 +45,19 @@ func _ready() -> void:
 	_enemy_2 = slot_enemy_2.get_child(0)
 	_enemy_3 = slot_enemy_3.get_child(0)
 	
-	inventory.open(prev_stage_difficulty)
+	story.animation_finished.connect(_on_intro_cutscene_finished)
+	story.show()
+	story.play("default")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
+
+
+func _on_intro_cutscene_finished() -> void:
+	story.hide()
+	inventory.open(prev_stage_difficulty)
 
 
 func _on_inventory_continue() -> void:
@@ -62,12 +70,12 @@ func _on_inventory_continue() -> void:
 func _on_stage_type_selected(type: String) -> void:
 	match type:
 		"easy":
-			_enemy_1.change_enemy_to()
-			_enemy_2.change_enemy_to()
+			_enemy_1.change_enemy_to(_enemy_1.easy_skelly_enemies.pick_random())
+			_enemy_2.change_enemy_to(_enemy_1.easy_skelly_enemies.pick_random())
 			_enemy_3.change_enemy_to(_enemy_1.easy_skelly_enemies.pick_random())
 			pass
 		"normal":
-			_enemy_1.change_enemy_to()
+			_enemy_1.change_enemy_to(_enemy_1.normal_skelly_enemies.pick_random())
 			_enemy_2.change_enemy_to(_enemy_1.normal_skelly_enemies.pick_random())
 			_enemy_3.change_enemy_to(_enemy_1.normal_skelly_enemies.pick_random())
 			pass
