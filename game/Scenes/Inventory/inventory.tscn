@@ -3,12 +3,17 @@
 [ext_resource type="Script" uid="uid://cwgi7l77d86gy" path="res://Scenes/Inventory/inventory.gd" id="1_lfv3a"]
 [ext_resource type="Texture2D" uid="uid://bctebn80lht81" path="res://Sprites/Inventory/grid.png" id="2_de3ro"]
 [ext_resource type="Texture2D" uid="uid://ds87dc320gh7d" path="res://Sprites/Buttons/button_continue_normal.png" id="3_evvmy"]
+[ext_resource type="Texture2D" uid="uid://c5bjkxnqxmm7x" path="res://Sprites/Inventory/symmetry_and_stats.png" id="4_nffyk"]
 [ext_resource type="Texture2D" uid="uid://cu637m8sfptu0" path="res://Sprites/Buttons/button_continue_pressed.png" id="4_s8uyb"]
 [ext_resource type="Texture2D" uid="uid://c6yi6b5n7dyys" path="res://Sprites/Buttons/button_continue_hover.png" id="5_nffyk"]
 [ext_resource type="Texture2D" uid="uid://b0nxbp641kbhd" path="res://Sprites/Inventory/heading_choose.png" id="6_s8uyb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ofg4"]
 size = Vector2(92, 28)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ofg4"]
+font_size = 8
+font_color = Color(0.07450981, 0.20392157, 0.2784314, 1)
 
 [node name="Inventory" type="Node2D" unique_id=2058924640]
 script = ExtResource("1_lfv3a")
@@ -30,11 +35,53 @@ position = Vector2(160, -128)
 position = Vector2(304, -112)
 texture = ExtResource("6_s8uyb")
 
+[node name="SymmetryAndStats" type="Node2D" parent="." unique_id=1959348939]
+
+[node name="Sprite2D" type="Sprite2D" parent="SymmetryAndStats" unique_id=1804906242]
+position = Vector2(222, 104)
+texture = ExtResource("4_nffyk")
+
+[node name="LabelVertical" type="Label" parent="SymmetryAndStats" unique_id=1967705110]
+offset_left = 189.0
+offset_top = 102.0
+offset_right = 214.0
+offset_bottom = 114.0
+text = "0"
+label_settings = SubResource("LabelSettings_2ofg4")
+horizontal_alignment = 2
+
+[node name="LabelHorizontal" type="Label" parent="SymmetryAndStats" unique_id=1836568589]
+offset_left = 189.0
+offset_top = 111.0
+offset_right = 214.0
+offset_bottom = 123.0
+text = "0"
+label_settings = SubResource("LabelSettings_2ofg4")
+horizontal_alignment = 2
+
+[node name="LabelDamage" type="Label" parent="SymmetryAndStats" unique_id=1249809642]
+offset_left = 279.0
+offset_top = 102.0
+offset_right = 304.0
+offset_bottom = 114.0
+text = "0"
+label_settings = SubResource("LabelSettings_2ofg4")
+horizontal_alignment = 2
+
+[node name="LabelHealing" type="Label" parent="SymmetryAndStats" unique_id=1899113889]
+offset_left = 279.0
+offset_top = 111.0
+offset_right = 304.0
+offset_bottom = 123.0
+text = "0"
+label_settings = SubResource("LabelSettings_2ofg4")
+horizontal_alignment = 2
+
 [node name="ContinueButton" type="TextureButton" parent="." unique_id=2050630791]
 offset_left = 320.0
-offset_top = 100.0
+offset_top = 98.0
 offset_right = 448.0
-offset_bottom = 132.0
+offset_bottom = 130.0
 texture_normal = ExtResource("3_evvmy")
 texture_pressed = ExtResource("4_s8uyb")
 texture_hover = ExtResource("5_nffyk")

@@ -102,9 +102,8 @@ func _run_player_turn() -> void:
 	#   no:  inventory with new selection of 3 items or game end
 	await get_tree().create_timer(0.5).timeout
 	
-	# TODO: compute player damage from inventory
-	var player_damage = 5
-	var player_healing = 1
+	var player_damage = inventory.player_damage
+	var player_healing = inventory.player_healing
 	
 	_player.update_health(0, player_healing)
 	

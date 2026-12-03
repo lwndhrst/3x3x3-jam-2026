@@ -3,10 +3,17 @@ extends Node2D
 
 signal continue_signal
 
+
 @onready var sound: Node = $"../../Sound"
 @onready var items: Node = $Items
 @onready var new_items: Node2D = $NewItems
 @onready var heading: Sprite2D = $Heading
+
+
+@onready var label_vertical: Label = $SymmetryAndStats/LabelVertical
+@onready var label_horizontal: Label = $SymmetryAndStats/LabelHorizontal
+@onready var label_damage: Label = $SymmetryAndStats/LabelDamage
+@onready var label_healing: Label = $SymmetryAndStats/LabelHealing
 
 
 const ITEM = preload("res://Scenes/Inventory/item.tscn")
@@ -19,9 +26,17 @@ const CELL_OFFSET = 0.5 * CELL_SIZE
 
 
 var grid_occupation: Array[bool] = []
+
+
 var symmetry_horizontal = 0
 var symmetry_vertical = 0
 var symmetry_rotational = 0
+
+
+const player_base_damage = 1
+const player_base_healing = 1
+var player_damage = player_base_damage
+var player_healing = player_base_healing
 
 
 func _generate_items(prev_stage_difficulty: String) -> void:
@@ -86,7 +101,7 @@ func _compare_cells(coords_a: Vector2i, coords_b: Vector2i) -> bool:
 	return grid_occupation[cell_index_a] and grid_occupation[cell_index_b]
 
 
-func _compute_symmetry_scores() -> void:
+func _compute_stats() -> void:
 	# horizontal symmetry score:
 	# reflect along vertical axis and count overlapping cells
 	# 0 1 2 3 | 4 5 6 7
@@ -105,12 +120,26 @@ func _compute_symmetry_scores() -> void:
 				symmetry_vertical += 1
 	
 	# TODO: rotational symmetry
+	
+	label_vertical.text = str(symmetry_vertical)
+	label_horizontal.text = str(symmetry_horizontal)
+	
+	var player_item_damage = 0
+	for item in items.get_children():
+		player_item_damage += item.base_damage
+	
+	player_damage = player_base_damage + player_item_damage + symmetry_vertical
+	player_healing = player_base_healing + symmetry_horizontal
+	
+	label_damage.text = str(player_damage)
+	label_healing.text = str(player_healing)
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	grid_occupation.resize(GRID_SIZE.x * GRID_SIZE.y)
 	grid_occupation.fill(false)
+	_compute_stats()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -166,7 +195,7 @@ func _on_drag(item: Node2D) -> void:
 		# sound.play_sound("UI_item_succeed","None")
 		sound.play_sound("UI_item_pickup","None")
 		
-		_compute_symmetry_scores()
+		_compute_stats()
 		
 		print("horizontal symmetry: %d" % symmetry_horizontal)
 		print("vertical symmetry:   %d" % symmetry_vertical)

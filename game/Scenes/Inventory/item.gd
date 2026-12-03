@@ -6,8 +6,11 @@ signal drag_signal(item: Node2D)
 
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
 @onready var sprite_2d: Sprite2D = $Area2D/Sprite2D
+
+
 var occupied_coords: Array[Vector2] = []
 var is_new: bool = true
+var base_damage: int = 1
 
 
 enum ItemType {
