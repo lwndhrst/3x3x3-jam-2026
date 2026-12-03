@@ -237,6 +237,7 @@ metadata/_edit_horizontal_guides_ = [234.0]
 metadata/_edit_vertical_guides_ = [100.0, 540.0]
 
 [node name="Story" type="AnimatedSprite2D" parent="." unique_id=1686623131]
+visible = false
 position = Vector2(317, 161)
 sprite_frames = SubResource("SpriteFrames_40ajd")
 animation = &"win"

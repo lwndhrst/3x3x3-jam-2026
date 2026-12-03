@@ -9,22 +9,24 @@ var enemy_types : Dictionary = {
 	"Baylic":"uid://cihuid37tre3p",
 	"Latyn":"uid://dldiihm5oe8pt",
 	"Syin":"uid://ceghrj0hqm3at",
+	"Phym":"uid://dxdbu115aibpw",
 	"Seraciel":"uid://dr3rigad5k4ia",
 	"Lesky":"uid://cqa8rotmcxpc0",
 	"Sculby":"uid://budqvk2nvijuf",
 	"Strubek":"uid://d0vvtua5oo0ek",
+	"Skeletor":"uid://bup8ubmt1nhru",
 	"Skuber the Twins":"uid://cb4jy7hukoc1s",
 }
-var all_enemies : Array = ["Baylic", "Latyn", "Syin", "Syin", "Seraciel", "Lesky", "Sculby", "Strubek", "Skuber the Twins"]
-var skelly_enemies : Array = ["Lesky", "Sculby", "Strubek", "Skuber the Twins"]
-var angel_enemies : Array = ["Baylic", "Latyn", "Syin", "Seraciel"]
+var all_enemies : Array = ["Baylic", "Latyn", "Syin", "Syin", "Phym", "Seraciel", "Lesky", "Sculby", "Strubek", "Skeletor", "Skuber the Twins"]
+var skelly_enemies : Array = ["Lesky", "Sculby", "Strubek", "Skeletor", "Skuber the Twins"]
+var angel_enemies : Array = ["Baylic", "Latyn", "Syin", "Phym", "Seraciel"]
 var boss_enemies : Array = ["Skuber the Twins", "Seraciel"]
 #Easy
-var easy_skelly_enemies : Array = ["Sculby"]
-var normal_skelly_enemies : Array = ["Lesky", "Strubek"]
+var easy_skelly_enemies : Array = ["Sculby", "Lesky"]
+var normal_skelly_enemies : Array = ["Skeletor", "Strubek"]
 #Normal
-var easy_angel_enemies : Array = ["Syin"]
-var normal_angel_enemies : Array = ["Baylic", "Latyn"]
+var easy_angel_enemies : Array = ["Baylic", "Syin"]
+var normal_angel_enemies : Array = ["Latyn", "Phym"]
 #Boss
 var skelly_boss : Array = ["Skuber the Twins"]
 var angel_boss : Array = ["Seraciel"]
@@ -32,12 +34,14 @@ var angel_boss : Array = ["Seraciel"]
 
 var max_health_dict : Dictionary = {
 	"Sculby": 10,
-	"Lesky": 20,
-	"Strubek": 15,
+	"Lesky": 8,
+	"Strubek": 20,
+	"Skeletor": 15,
 	"Skuber the Twins": 80,
 	
-	"Syin": 20,
-	"Baylic": 30,
+	"Baylic": 20,
+	"Syin": 30,
+	"Phym": 50,
 	"Latyn": 40,
 	"Seraciel": 160,
 }
@@ -45,12 +49,14 @@ var max_health_dict : Dictionary = {
 
 var damage_dict : Dictionary = {
 	"Sculby": 2,
-	"Lesky": 4,
-	"Strubek": 6,
+	"Lesky": 3,
+	"Skeletor": 4,
+	"Strubek": 4,
 	"Skuber the Twins": 16,
 	
-	"Syin": 4,
-	"Baylic": 8,
+	"Baylic": 4,
+	"Syin": 8,
+	"Phym": 6,
 	"Latyn": 8,
 	"Seraciel": 24,
 }

@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dxdbu115aibpw"]
+
+[ext_resource type="Texture2D" uid="uid://dk8m5xoq4oaqa" path="res://Sprites/Enemies/Bats/Phym/Phym1.png" id="1_vkpwu"]
+[ext_resource type="Texture2D" uid="uid://dm7s7n4o6yrhl" path="res://Sprites/Enemies/Bats/Phym/Phym2.png" id="2_wsiq4"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vkpwu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wsiq4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

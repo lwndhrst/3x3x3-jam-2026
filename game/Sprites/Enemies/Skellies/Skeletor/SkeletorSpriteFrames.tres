@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bup8ubmt1nhru"]
+
+[ext_resource type="Texture2D" uid="uid://gtsyt0my7cfi" path="res://Sprites/Enemies/Skellies/Skeletor/Skeletor1.png" id="1_tnyrt"]
+[ext_resource type="Texture2D" uid="uid://d0a11a1q2uqwj" path="res://Sprites/Enemies/Skellies/Skeletor/Skeletor2.png" id="2_jcu0o"]
+[ext_resource type="Texture2D" uid="uid://b4ha7av4iqnjm" path="res://Sprites/Enemies/Skellies/Skeletor/Skeletor3.png" id="3_qvbs1"]
+[ext_resource type="Texture2D" uid="uid://c7lmcq7vqlr0u" path="res://Sprites/Enemies/Skellies/Skeletor/Skeletor4.png" id="4_ok5h8"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tnyrt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_jcu0o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qvbs1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ok5h8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
