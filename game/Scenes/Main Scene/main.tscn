@@ -510,6 +510,7 @@ script = ExtResource("15_arijm")
 
 [node name="MusicStream" type="AudioStreamPlayer" parent="Sound" unique_id=1659080022]
 stream = ExtResource("62_qc3wo")
+volume_db = -6.0
 bus = &"Music"
 
 [node name="UIStream" type="AudioStreamPlayer" parent="Sound" unique_id=356775405]
