@@ -12,6 +12,7 @@ extends Node
 @onready var menu_game_over: Node2D = $UI/Menu/GameOver
 
 
+@onready var speed_buttons: Node2D = $UI/SpeedButtons
 @onready var speed_x1: TextureButton = $UI/SpeedButtons/SpeedX1
 @onready var speed_x2: TextureButton = $UI/SpeedButtons/SpeedX2
 @onready var speed_x3: TextureButton = $UI/SpeedButtons/SpeedX3
@@ -169,10 +170,12 @@ func _on_skip_cutscene_hovered() -> void:
 func _on_intro_cutscene_finished() -> void:
 	story.hide()
 	inventory.open(prev_stage_difficulty)
+	speed_buttons.hide()
 
 
 func _on_inventory_continue() -> void:
 	inventory.close()
+	speed_buttons.show()
 	
 	current_state = State.Map
 	map.show()
@@ -283,6 +286,7 @@ func _run_player_turn() -> void:
 		
 		current_state = State.Inventory
 		inventory.open(prev_stage_difficulty)
+		speed_buttons.hide()
 		return
 	
 	await get_tree().create_timer(0.5).timeout
