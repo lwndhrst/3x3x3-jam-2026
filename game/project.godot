@@ -10,11 +10,12 @@ config_version=5
 
 [application]
 
-config/name="New Game Project"
+config/name="ANTI-ASYMMETRY"
+config/version="0.1.0"
 run/main_scene="uid://d2otw4h52n665"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
-config/icon="res://icon.svg"
+config/icon="uid://ltkb87y65n4o"
 
 [audio]
 
