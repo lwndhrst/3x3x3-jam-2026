@@ -76,6 +76,15 @@ func close() -> void:
 	hide()
 
 
+func clear() -> void:
+	for item in items.get_children():
+		items.remove_child(item)
+		item.queue_free()
+	
+	grid_occupation.fill(false)
+	_compute_stats()
+
+
 func _coords_to_array_index(coords: Vector2i) -> int:
 	return coords.y * GRID_SIZE.x + coords.x
 
@@ -197,9 +206,8 @@ func _on_drag(item: Node2D) -> void:
 		
 		_compute_stats()
 		
-		print("horizontal symmetry: %d" % symmetry_horizontal)
-		print("vertical symmetry:   %d" % symmetry_vertical)
-		
+		# print("horizontal symmetry: %d" % symmetry_horizontal)
+		# print("vertical symmetry:   %d" % symmetry_vertical)
 		# print(grid_occupation)
 
 
@@ -209,5 +217,4 @@ func _on_continue_button_pressed() -> void:
 
 func _on_continue_button_mouse_entered() -> void:
 	sound.play_sound("UI_hover","None")
-	print("hovered")
-	pass # Replace with function body.
+	# print("hovered")

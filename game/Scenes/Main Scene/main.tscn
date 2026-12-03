@@ -55,6 +55,9 @@
 [ext_resource type="Texture2D" uid="uid://ccb37rqxjq1tv" path="res://Sprites/Story/End/Lose2.png" id="38_nlstl"]
 [ext_resource type="Texture2D" uid="uid://xrf104nwi3fm" path="res://Sprites/Story/End/SceneEnd1.png" id="39_321te"]
 [ext_resource type="Texture2D" uid="uid://cd6gqbtjqwnrq" path="res://Sprites/Story/End/SceneEnd2.png" id="40_e5e1t"]
+[ext_resource type="Texture2D" uid="uid://dwuq7r4dxxm3q" path="res://Sprites/Buttons/button_skip_normal.png" id="41_ewdhn"]
+[ext_resource type="Texture2D" uid="uid://0hfypjy8dr8i" path="res://Sprites/Buttons/button_skip_pressed.png" id="42_qc3wo"]
+[ext_resource type="Texture2D" uid="uid://eckurssciexo" path="res://Sprites/Buttons/button_skip_hover.png" id="43_36sag"]
 [ext_resource type="Texture2D" uid="uid://bfqpxw4d7qbc" path="res://Sprites/Player/PlayerHPBar/PHPbarUnder.png" id="45_e5e1t"]
 [ext_resource type="Texture2D" uid="uid://c457cglh2vywh" path="res://Sprites/Player/PlayerHPBar/PHPbarOverExtra.png" id="47_nlstl"]
 [ext_resource type="Texture2D" uid="uid://kuoqwykl426" path="res://Sprites/Enemies/HPBar/NormalUnder.png" id="51_idgu1"]
@@ -316,10 +319,19 @@ metadata/_edit_horizontal_guides_ = [234.0]
 metadata/_edit_vertical_guides_ = [100.0, 540.0]
 
 [node name="Story" type="AnimatedSprite2D" parent="." unique_id=1686623131]
+visible = false
 position = Vector2(317, 161)
 sprite_frames = SubResource("SpriteFrames_40ajd")
 autoplay = "default"
-frame = 52
+
+[node name="SkipButton" type="TextureButton" parent="Story" unique_id=278008446]
+offset_left = 160.0
+offset_top = 98.0
+offset_right = 288.00006
+offset_bottom = 138.00003
+texture_normal = ExtResource("41_ewdhn")
+texture_pressed = ExtResource("42_qc3wo")
+texture_hover = ExtResource("43_36sag")
 
 [node name="World" type="Node2D" parent="." unique_id=695158433]
 visible = false

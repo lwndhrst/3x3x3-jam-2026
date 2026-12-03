@@ -51,6 +51,10 @@ func _ready() -> void:
 	_enemy_3 = slot_enemy_3.get_child(0)
 	
 	menu_main.get_child(0).pressed.connect(_on_start_pressed)
+	menu_game_over.get_child(0).pressed.connect(_on_main_menu_pressed)
+	story.get_child(0).pressed.connect(_on_intro_cutscene_skipped)
+	story.animation_finished.connect(_on_intro_cutscene_finished)
+	
 	menu_main.show()
 
 
@@ -62,9 +66,34 @@ func _process(_delta: float) -> void:
 func _on_start_pressed() -> void:
 	menu_main.hide()
 	
-	story.animation_finished.connect(_on_intro_cutscene_finished)
+	_player.update_health(0, _player.max_health)
+	_player.is_alive = true
+	
+	inventory.clear()
+	
+	map.randomize_difficulties()
+	map.enable_column(1)
+	for i in range(2, 7):
+		map.disable_column(i)
+	
+	prev_stage_difficulty = "easy"
+	current_floor = 0
+	is_boss_fight = false
+	
 	story.show()
 	story.play("default")
+	story.get_child(0).show()
+
+
+func _on_main_menu_pressed() -> void:
+	story.hide()
+	menu_game_over.hide()
+	menu_main.show()
+
+
+func _on_intro_cutscene_skipped() -> void:
+	story.stop()
+	_on_intro_cutscene_finished()
 
 
 func _on_intro_cutscene_finished() -> void:
@@ -122,6 +151,11 @@ func _on_player_died() -> void:
 	print("deadge")
 	await get_tree().create_timer(1).timeout
 	world.hide()
+	
+	story.get_child(0).hide()
+	story.show()
+	story.play("lose")
+	
 	menu_game_over.show()
 
 
@@ -164,10 +198,12 @@ func _run_player_turn() -> void:
 			if current_floor == 1:
 				# player won, play cutscene
 				world.hide()
+				
+				story.get_child(0).hide()
 				story.show()
 				story.play("win")
 				
-				# TODO: play again screen or smth
+				menu_game_over.show()
 				return
 			
 			map.randomize_difficulties()

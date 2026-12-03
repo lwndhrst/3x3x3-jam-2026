@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://f7i184wxntxi"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_2ofg4"]
-font_color = Color(0.47843137, 0.9372549, 0.9254902, 1)
+[ext_resource type="Texture2D" uid="uid://cln2402q5gbqd" path="res://Sprites/Buttons/button_main_menu_normal.png" id="1_cxt13"]
+[ext_resource type="Texture2D" uid="uid://ceci1py8ktmgx" path="res://Sprites/Buttons/button_main_menu_pressed.png" id="2_0pq3r"]
+[ext_resource type="Texture2D" uid="uid://bbq4ofqv6kkib" path="res://Sprites/Buttons/button_main_menu_hover.png" id="3_m1g37"]
 
 [node name="GameOver" type="Node2D" unique_id=2093154912]
 
-[node name="Label" type="Label" parent="." unique_id=1936287235]
-offset_left = 295.0
-offset_top = 144.0
-offset_right = 354.0
-offset_bottom = 167.0
-text = "Deadge"
-label_settings = SubResource("LabelSettings_2ofg4")
+[node name="MainMenuButton" type="TextureButton" parent="." unique_id=305731834]
+offset_left = 256.0
+offset_top = 258.0
+offset_right = 384.0
+offset_bottom = 298.00006
+texture_normal = ExtResource("1_cxt13")
+texture_pressed = ExtResource("2_0pq3r")
+texture_hover = ExtResource("3_m1g37")
