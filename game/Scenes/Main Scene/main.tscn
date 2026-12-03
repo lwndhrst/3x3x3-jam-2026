@@ -51,6 +51,10 @@
 [ext_resource type="Texture2D" uid="uid://c2bfw2exb2cd0" path="res://Sprites/Story/Act3/Scene44.png" id="34_0wgv0"]
 [ext_resource type="Texture2D" uid="uid://duuflcji8vx4g" path="res://Sprites/Story/Act3/Scene45.png" id="35_1y8mq"]
 [ext_resource type="Texture2D" uid="uid://duodv6mtmb51i" path="res://Sprites/Story/Act3/Scene46.png" id="36_sc3pn"]
+[ext_resource type="Texture2D" uid="uid://cr62ejnhsi4xy" path="res://Sprites/Story/End/Lose1.png" id="37_h6mnk"]
+[ext_resource type="Texture2D" uid="uid://ccb37rqxjq1tv" path="res://Sprites/Story/End/Lose2.png" id="38_nlstl"]
+[ext_resource type="Texture2D" uid="uid://xrf104nwi3fm" path="res://Sprites/Story/End/SceneEnd1.png" id="39_321te"]
+[ext_resource type="Texture2D" uid="uid://cd6gqbtjqwnrq" path="res://Sprites/Story/End/SceneEnd2.png" id="40_e5e1t"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_40ajd"]
 animations = [{
@@ -163,6 +167,28 @@ animations = [{
 "loop": 0,
 "name": &"default",
 "speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_h6mnk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_nlstl")
+}],
+"loop": 1,
+"name": &"lose",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("39_321te")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_e5e1t")
+}],
+"loop": 1,
+"name": &"win",
+"speed": 3.0
 }]
 
 [sub_resource type="Curve" id="Curve_2r00m"]
@@ -213,6 +239,7 @@ metadata/_edit_vertical_guides_ = [100.0, 540.0]
 [node name="Story" type="AnimatedSprite2D" parent="." unique_id=1686623131]
 position = Vector2(317, 161)
 sprite_frames = SubResource("SpriteFrames_40ajd")
+animation = &"win"
 autoplay = "default"
 
 [node name="World" type="Node2D" parent="." unique_id=695158433]
