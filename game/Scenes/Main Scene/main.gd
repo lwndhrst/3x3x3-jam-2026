@@ -18,6 +18,12 @@ extends Node
 @onready var slot_enemy_3: Node2D = $World/Slot4
 
 
+@onready var turn_indicator_player: AnimatedSprite2D = $World/Slot1/TurnIndicator
+@onready var turn_indicator_enemy_1: AnimatedSprite2D = $World/Slot2/TurnIndicator
+@onready var turn_indicator_enemy_2: AnimatedSprite2D = $World/Slot3/TurnIndicator
+@onready var turn_indicator_enemy_3: AnimatedSprite2D = $World/Slot4/TurnIndicator
+
+
 var _player
 var _enemy_1
 var _enemy_2
@@ -185,6 +191,7 @@ func _run_player_turn() -> void:
 	# check if enemies are still alive
 	#   yes: enemy turn(s)
 	#   no:  inventory with new selection of 3 items or game end
+	turn_indicator_player.show()
 	await get_tree().create_timer(0.5).timeout
 	
 	var player_damage = inventory.player_damage
@@ -233,6 +240,9 @@ func _run_player_turn() -> void:
 		inventory.open(prev_stage_difficulty)
 		return
 	
+	await get_tree().create_timer(0.5).timeout
+	turn_indicator_player.hide()
+	
 	if _player.is_alive:
 		_run_enemy_turn()
 
@@ -245,28 +255,33 @@ func _run_enemy_turn() -> void:
 	#   check if player is still alive
 	#     yes: player turn
 	#     no:  game over
-	await get_tree().create_timer(0.5).timeout
 	
 	if _enemy_1.is_alive:
+		turn_indicator_enemy_1.show()
 		await get_tree().create_timer(0.5).timeout
 		_enemy_1.attack(0.2)
 		_player.get_attacked(0.2)
 		_player.update_health(_enemy_1.damage)
 		await get_tree().create_timer(0.5).timeout
+		turn_indicator_enemy_1.hide()
 	
 	if _enemy_2.is_alive and _player.is_alive:
+		turn_indicator_enemy_2.show()
 		await get_tree().create_timer(0.5).timeout
 		_enemy_2.attack(0.2)
 		_player.get_attacked(0.2)
 		_player.update_health(_enemy_2.damage)
 		await get_tree().create_timer(0.5).timeout
+		turn_indicator_enemy_2.hide()
 	
 	if _enemy_3.is_alive and _player.is_alive:
+		turn_indicator_enemy_3.show()
 		await get_tree().create_timer(0.5).timeout
 		_enemy_3.attack(0.2)
 		_player.get_attacked(0.2)
 		_player.update_health(_enemy_3.damage)
 		await get_tree().create_timer(0.5).timeout
+		turn_indicator_enemy_3.hide()
 	
 	if _player.is_alive:
 		_run_player_turn()
