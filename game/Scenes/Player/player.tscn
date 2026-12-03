@@ -46,7 +46,9 @@ script = ExtResource("1_htcer")
 sprite_frames = SubResource("SpriteFrames_tugb3")
 animation = &"Idle"
 autoplay = "Idle"
-frame_progress = 0.026044229
+frame = 1
+frame_progress = 0.25756437
+offset = Vector2(0, -23.33)
 
 [node name="Shadow" type="Sprite2D" parent="Animation" unique_id=766786611]
 z_index = -1
