@@ -1,6 +1,7 @@
 extends Node2D
 signal stage_type_selected(type:String)
 
+@onready var sound: Node = $"../../Sound"
 @onready var column_1: Control = $Column1
 @onready var column_2: Control = $Column2
 @onready var column_3: Control = $Column3
@@ -33,22 +34,28 @@ var boss_array : Array = ["6-1"]
 func _ready() -> void:
 	for child in column_1.get_children():
 		child.pressed.connect(is_pressed.bind(child))
+		child.mouse_entered.connect(is_hovered)
 		easy_array.append(str(child.name))
 	
 	for child in column_2.get_children():
 		child.pressed.connect(is_pressed.bind(child))
+		child.mouse_entered.connect(is_hovered)
 	
 	for child in column_3.get_children():
 		child.pressed.connect(is_pressed.bind(child))
+		child.mouse_entered.connect(is_hovered)
 	
 	for child in column_4.get_children():
 		child.pressed.connect(is_pressed.bind(child))
+		child.mouse_entered.connect(is_hovered)
 	
 	for child in column_5.get_children():
 		child.pressed.connect(is_pressed.bind(child))
+		child.mouse_entered.connect(is_hovered)
 	
 	for child in column_6.get_children():
 		child.pressed.connect(is_pressed.bind(child))
+		child.mouse_entered.connect(is_hovered)
 		boss_array.append(str(child.name))
 	
 	randomize_difficulties()
@@ -215,6 +222,7 @@ func enable_column(column:int):
 
 func is_pressed(button):
 	#
+	sound.play_sound("UI_press","None")
 	current_stage = button.name
 	#
 	match button.get_parent().name:
@@ -247,6 +255,9 @@ func is_pressed(button):
 	else:
 		emit_signal("stage_type_selected","Error: None")
 	#
+
+func is_hovered() -> void:
+	sound.play_sound("UI_hover","None")
 
 func _on_stage_type_selected(type: String) -> void:
 	print(type)

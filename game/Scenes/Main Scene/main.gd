@@ -5,6 +5,7 @@ extends Node
 @onready var inventory: Node2D = $UI/Inventory
 @onready var map: Node2D = $UI/Map
 @onready var world: Node2D = $World
+@onready var sound: Node = $Sound
 
 
 @onready var menu_main: Node2D = $UI/Menu/MainMenu
@@ -51,8 +52,11 @@ func _ready() -> void:
 	_enemy_3 = slot_enemy_3.get_child(0)
 	
 	menu_main.get_child(0).pressed.connect(_on_start_pressed)
+	menu_main.get_child(0).mouse_entered.connect(_on_start_hovered)
 	menu_game_over.get_child(0).pressed.connect(_on_main_menu_pressed)
+	menu_game_over.get_child(0).mouse_entered.connect(_on_main_menu_hovered)
 	story.get_child(0).pressed.connect(_on_intro_cutscene_skipped)
+	story.get_child(0).mouse_entered.connect(_on_skip_cutscene_hovered)
 	story.animation_finished.connect(_on_intro_cutscene_finished)
 	
 	menu_main.show()
@@ -62,8 +66,11 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
+#sound.play_sound("UI_press","None")
+#sound.play_sound("UI_hover","None")
 
 func _on_start_pressed() -> void:
+	sound.play_sound("UI_press","None")
 	menu_main.hide()
 	
 	_player.update_health(0, _player.max_health)
@@ -84,17 +91,29 @@ func _on_start_pressed() -> void:
 	story.play("default")
 	story.get_child(0).show()
 
+func _on_start_hovered() -> void:
+	sound.play_sound("UI_hover","None")
+	pass
 
 func _on_main_menu_pressed() -> void:
+	sound.play_sound("UI_press","None")
 	story.hide()
 	menu_game_over.hide()
 	menu_main.show()
+	
+
+func _on_main_menu_hovered() -> void:
+	sound.play_sound("UI_hover","None")
 
 
 func _on_intro_cutscene_skipped() -> void:
+	sound.play_sound("UI_press","None")
 	story.stop()
 	_on_intro_cutscene_finished()
 
+func _on_skip_cutscene_hovered() -> void:
+	sound.play_sound("UI_hover","None")
+	pass
 
 func _on_intro_cutscene_finished() -> void:
 	story.hide()

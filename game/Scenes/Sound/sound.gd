@@ -1,11 +1,15 @@
 extends Node
 
+@onready var music_stream: AudioStreamPlayer = $MusicStream
 @onready var ui_stream: AudioStreamPlayer = $UIStream
 @onready var player_stream: AudioStreamPlayer2D = $PlayerStream
 @onready var enemy_stream_1: AudioStreamPlayer2D = $EnemyStream1
 @onready var enemy_stream_2: AudioStreamPlayer2D = $EnemyStream2
 @onready var enemy_stream_3: AudioStreamPlayer2D = $EnemyStream3
 
+func _ready() -> void:
+	music_stream.play()
+	pass
 
 var sound_dict : Dictionary = {
 	"UI_hover":"uid://by1bi5wpjgfig",
