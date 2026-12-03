@@ -55,7 +55,10 @@
 [ext_resource type="Texture2D" uid="uid://ccb37rqxjq1tv" path="res://Sprites/Story/End/Lose2.png" id="38_nlstl"]
 [ext_resource type="Texture2D" uid="uid://xrf104nwi3fm" path="res://Sprites/Story/End/SceneEnd1.png" id="39_321te"]
 [ext_resource type="Texture2D" uid="uid://cd6gqbtjqwnrq" path="res://Sprites/Story/End/SceneEnd2.png" id="40_e5e1t"]
-[ext_resource type="PackedScene" uid="uid://c6nb785083ld0" path="res://Scenes/Menu/MainMenu.tscn" id="53_nlstl"]
+[ext_resource type="Texture2D" uid="uid://bfqpxw4d7qbc" path="res://Sprites/Player/PlayerHPBar/PHPbarUnder.png" id="45_e5e1t"]
+[ext_resource type="Texture2D" uid="uid://c457cglh2vywh" path="res://Sprites/Player/PlayerHPBar/PHPbarOverExtra.png" id="47_nlstl"]
+[ext_resource type="Texture2D" uid="uid://kuoqwykl426" path="res://Sprites/Enemies/HPBar/NormalUnder.png" id="51_idgu1"]
+[ext_resource type="PackedScene" uid="uid://c6nb785083ld0" path="res://Scenes/Menu/MainMenu.tscn" id="56_idgu1"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_40ajd"]
 animations = [{
@@ -282,11 +285,16 @@ script = ExtResource("1_ao0lg")
 [node name="SlotHP" type="TextureProgressBar" parent="World/Slot1" unique_id=361816428]
 offset_left = -34.0
 offset_top = 59.0
-offset_right = 33.0
+offset_right = 20.0
 offset_bottom = 82.0
 value = 100.0
+texture_under = ExtResource("45_e5e1t")
 texture_over = ExtResource("5_j4e7m")
 texture_progress = ExtResource("6_g5fwm")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Slot1/SlotHP" unique_id=815898436]
+position = Vector2(-7, 11)
+texture = ExtResource("47_nlstl")
 
 [node name="Slot2" type="Node2D" parent="World" unique_id=2081318733]
 position = Vector2(365, 234)
@@ -300,6 +308,7 @@ offset_top = 62.0
 offset_right = 30.0
 offset_bottom = 81.0
 value = 100.0
+texture_under = ExtResource("51_idgu1")
 texture_over = ExtResource("9_bvd32")
 texture_progress = ExtResource("10_6sxxr")
 
@@ -357,10 +366,9 @@ color = Color(0.07450981, 0.20392157, 0.2784314, 1)
 
 [node name="Menu" type="Node2D" parent="UI" unique_id=631048746]
 
-[node name="MainMenu" parent="UI/Menu" unique_id=2093154912 instance=ExtResource("53_nlstl")]
-visible = false
+[node name="MainMenu" parent="UI/Menu" unique_id=2093154912 instance=ExtResource("56_idgu1")]
 
-[node name="GameOver" parent="UI/Menu" unique_id=710067601 instance=ExtResource("14_6sxxr")]
+[node name="GameOver" parent="UI/Menu" unique_id=462142069 instance=ExtResource("14_6sxxr")]
 visible = false
 
 [node name="Sound" type="Node" parent="." unique_id=1863704103]
