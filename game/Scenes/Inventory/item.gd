@@ -57,6 +57,7 @@ const SPRITE_3X3 = preload("res://Sprites/Inventory/Items/placeholder_3x3.png")
 
 var dragging = false
 var global_position_before_drag = Vector2(0, 0)
+static var rng = null
 
 
 func set_type(type: ItemType) -> void:
@@ -80,7 +81,6 @@ func set_type(type: ItemType) -> void:
 
 
 func randomize_type(prev_stage_difficulty: String) -> void:
-	var rng = RandomNumberGenerator.new()
 	var val = rng.randf_range(0, 1)
 	var acc = 0
 	
@@ -96,7 +96,9 @@ func randomize_type(prev_stage_difficulty: String) -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var rng = RandomNumberGenerator.new()
+	if rng == null:
+		rng = RandomNumberGenerator.new()
+	
 	var item_type = rng.randi_range(0, 3)
 	set_type(item_type)
 
