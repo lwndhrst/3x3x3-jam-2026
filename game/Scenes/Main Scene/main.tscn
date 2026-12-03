@@ -5,17 +5,165 @@
 [ext_resource type="Script" uid="uid://d01s3vw7f0dxe" path="res://Scenes/Main Scene/main.gd" id="1_g5fwm"]
 [ext_resource type="PackedScene" uid="uid://d1w5ccem33kle" path="res://Scenes/Player/player.tscn" id="1_gka8t"]
 [ext_resource type="Texture2D" uid="uid://v47qscaj60k8" path="res://Sprites/BG2/BG2.png" id="2_lmt48"]
+[ext_resource type="Texture2D" uid="uid://coked23b2uf2e" path="res://Sprites/Story/Act1/Scene0.png" id="2_u2626"]
 [ext_resource type="Script" uid="uid://cc5c2dhh0hsel" path="res://Scenes/Slot2/slot_2.gd" id="3_oqes1"]
+[ext_resource type="Texture2D" uid="uid://bal0uqf3ecg81" path="res://Sprites/Story/Act1/Scene1.png" id="3_t7u31"]
+[ext_resource type="Texture2D" uid="uid://dj8aeedijome0" path="res://Sprites/Story/Act1/Scene2.png" id="4_l3qq6"]
 [ext_resource type="PackedScene" uid="uid://drhkcd78218ty" path="res://Scenes/Enemy/enemy.tscn" id="4_vjhtc"]
+[ext_resource type="Texture2D" uid="uid://dilekb5e180m3" path="res://Sprites/Story/Act1/Scene3.png" id="5_fqjnh"]
 [ext_resource type="Texture2D" uid="uid://dvbcyqd5alb0n" path="res://Sprites/Player/PlayerHPBar/PHPbarOver.png" id="5_j4e7m"]
 [ext_resource type="PackedScene" uid="uid://b37d6nibdl8it" path="res://Scenes/Inventory/inventory.tscn" id="5_oqes1"]
 [ext_resource type="Texture2D" uid="uid://ywcoy48u6xox" path="res://Sprites/Player/PlayerHPBar/PHPbarProgress.png" id="6_g5fwm"]
+[ext_resource type="Texture2D" uid="uid://b463xbwqnveat" path="res://Sprites/Story/Act1/Scene4.png" id="6_h6mnk"]
+[ext_resource type="Texture2D" uid="uid://ienxdebjmx34" path="res://Sprites/Story/Act1/Scene5.png" id="7_nlstl"]
+[ext_resource type="Texture2D" uid="uid://buijlwmfi1trc" path="res://Sprites/Story/Act1/Scene6.png" id="8_321te"]
 [ext_resource type="Texture2D" uid="uid://djic2asgculxf" path="res://Sprites/Enemies/HPBar/NormalOver.png" id="9_bvd32"]
+[ext_resource type="Texture2D" uid="uid://cljmkcpv5pbjc" path="res://Sprites/Story/Act1/Scene7.png" id="9_e5e1t"]
 [ext_resource type="Texture2D" uid="uid://bg3btxxfy7cqm" path="res://Sprites/Enemies/HPBar/NormalProgress.png" id="10_6sxxr"]
+[ext_resource type="Texture2D" uid="uid://dnvrktekukv66" path="res://Sprites/Story/Act1/Scene8.png" id="10_idgu1"]
+[ext_resource type="Texture2D" uid="uid://d2p0f3q33yuhp" path="res://Sprites/Story/Act1/Scene9.png" id="11_l6ect"]
+[ext_resource type="Texture2D" uid="uid://cihrijno2uh60" path="res://Sprites/Story/Act1/Scene10.5.png" id="12_0wy8m"]
 [ext_resource type="PackedScene" uid="uid://d1dn217rkoqkv" path="res://Scenes/Map/map.tscn" id="13_bvd32"]
+[ext_resource type="Texture2D" uid="uid://ftt5ecg51md7" path="res://Sprites/Story/Act1/Scene10.png" id="13_ewdhn"]
 [ext_resource type="PackedScene" uid="uid://f7i184wxntxi" path="res://Scenes/Menu/GameOver.tscn" id="14_6sxxr"]
+[ext_resource type="Texture2D" uid="uid://cdvw35n2lfken" path="res://Sprites/Story/Act1/Scene11.png" id="14_qc3wo"]
+[ext_resource type="Texture2D" uid="uid://bqjysuymvq5e3" path="res://Sprites/Story/Act1/Scene12.png" id="15_36sag"]
 [ext_resource type="Script" uid="uid://1ab1xt7nuln0" path="res://Scenes/Sound/sound.gd" id="15_arijm"]
+[ext_resource type="Texture2D" uid="uid://ssyqdqui6r13" path="res://Sprites/Story/Act1/Scene13.png" id="16_imuky"]
 [ext_resource type="AudioStream" uid="uid://ctod0eqlb84w1" path="res://SFX/plop.wav" id="16_u3ujb"]
+[ext_resource type="Texture2D" uid="uid://dq1su5xw2lm35" path="res://Sprites/Story/Act1/Scene14.png" id="17_kfv0p"]
+[ext_resource type="Texture2D" uid="uid://dab65bfrnen34" path="res://Sprites/Story/Act2/Scene20.png" id="18_ryivy"]
+[ext_resource type="Texture2D" uid="uid://gnwmb7b54kty" path="res://Sprites/Story/Act2/Scene21.png" id="19_847ph"]
+[ext_resource type="Texture2D" uid="uid://wpyy38xrdsub" path="res://Sprites/Story/Act2/Scene22.png" id="20_qt1lc"]
+[ext_resource type="Texture2D" uid="uid://cjlxb5b73d3q1" path="res://Sprites/Story/Act2/Scene23.png" id="21_p4b3c"]
+[ext_resource type="Texture2D" uid="uid://ryvmkfqlw76w" path="res://Sprites/Story/Act2/Scene24.png" id="22_kj8ql"]
+[ext_resource type="Texture2D" uid="uid://di35rfr67mdy5" path="res://Sprites/Story/Act2/Scene25.5.png" id="23_81nyx"]
+[ext_resource type="Texture2D" uid="uid://dxuw6xfj1rfb6" path="res://Sprites/Story/Act2/Scene25.png" id="24_ojhjq"]
+[ext_resource type="Texture2D" uid="uid://dff7gdxpyadeb" path="res://Sprites/Story/Act2/Scene26.png" id="25_tei1l"]
+[ext_resource type="Texture2D" uid="uid://b8tblp0v7yfso" path="res://Sprites/Story/Act2/Scene27.png" id="26_tchd1"]
+[ext_resource type="Texture2D" uid="uid://cxd3wc4jwusev" path="res://Sprites/Story/Act2/Scene28.png" id="27_arw1y"]
+[ext_resource type="Texture2D" uid="uid://ckvnm7efud4nm" path="res://Sprites/Story/Act2/Scene29.5.png" id="28_rpp8m"]
+[ext_resource type="Texture2D" uid="uid://bsj2udsinoxwg" path="res://Sprites/Story/Act2/Scene29.png" id="29_mg826"]
+[ext_resource type="Texture2D" uid="uid://i7na2pfpcbg1" path="res://Sprites/Story/Act2/Scene30.png" id="30_52xax"]
+[ext_resource type="Texture2D" uid="uid://1xtqlira8o0n" path="res://Sprites/Story/Act3/Scene41.png" id="31_q0vol"]
+[ext_resource type="Texture2D" uid="uid://dow77is03qpye" path="res://Sprites/Story/Act3/Scene42.png" id="32_xwf2p"]
+[ext_resource type="Texture2D" uid="uid://cteix2k0ergs6" path="res://Sprites/Story/Act3/Scene43.png" id="33_q7mff"]
+[ext_resource type="Texture2D" uid="uid://c2bfw2exb2cd0" path="res://Sprites/Story/Act3/Scene44.png" id="34_0wgv0"]
+[ext_resource type="Texture2D" uid="uid://duuflcji8vx4g" path="res://Sprites/Story/Act3/Scene45.png" id="35_1y8mq"]
+[ext_resource type="Texture2D" uid="uid://duodv6mtmb51i" path="res://Sprites/Story/Act3/Scene46.png" id="36_sc3pn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_40ajd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_u2626")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_t7u31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_l3qq6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_fqjnh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_h6mnk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_nlstl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_321te")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_e5e1t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_idgu1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_l6ect")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_0wy8m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ewdhn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_qc3wo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_36sag")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_imuky")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_kfv0p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ryivy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_847ph")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_qt1lc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_p4b3c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_kj8ql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_81nyx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_ojhjq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_tei1l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_tchd1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_arw1y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_rpp8m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_mg826")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_52xax")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_q0vol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_xwf2p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_q7mff")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_0wgv0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_1y8mq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_sc3pn")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 1.0
+}]
 
 [sub_resource type="Curve" id="Curve_2r00m"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -61,6 +209,11 @@ stereo = true
 script = ExtResource("1_g5fwm")
 metadata/_edit_horizontal_guides_ = [234.0]
 metadata/_edit_vertical_guides_ = [100.0, 540.0]
+
+[node name="Story" type="AnimatedSprite2D" parent="." unique_id=1686623131]
+position = Vector2(317, 161)
+sprite_frames = SubResource("SpriteFrames_40ajd")
+autoplay = "default"
 
 [node name="World" type="Node2D" parent="." unique_id=695158433]
 visible = false
