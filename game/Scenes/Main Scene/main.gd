@@ -12,6 +12,11 @@ extends Node
 @onready var menu_game_over: Node2D = $UI/Menu/GameOver
 
 
+@onready var speed_x1: TextureButton = $UI/SpeedButtons/SpeedX1
+@onready var speed_x2: TextureButton = $UI/SpeedButtons/SpeedX2
+@onready var speed_x3: TextureButton = $UI/SpeedButtons/SpeedX3
+
+
 @onready var slot_player: Node2D = $World/Slot1
 @onready var slot_enemy_1: Node2D = $World/Slot2
 @onready var slot_enemy_2: Node2D = $World/Slot3
@@ -59,11 +64,17 @@ func _ready() -> void:
 	
 	menu_main.get_child(0).pressed.connect(_on_start_pressed)
 	menu_main.get_child(0).mouse_entered.connect(_on_start_hovered)
+	
 	menu_game_over.get_child(0).pressed.connect(_on_main_menu_pressed)
 	menu_game_over.get_child(0).mouse_entered.connect(_on_main_menu_hovered)
+	
 	story.get_child(0).pressed.connect(_on_intro_cutscene_skipped)
 	story.get_child(0).mouse_entered.connect(_on_skip_cutscene_hovered)
 	story.animation_finished.connect(_on_intro_cutscene_finished)
+	
+	speed_x1.toggled.connect(_on_speed_x1_toggled)
+	speed_x2.toggled.connect(_on_speed_x2_toggled)
+	speed_x3.toggled.connect(_on_speed_x3_toggled)
 	
 	menu_main.show()
 
@@ -72,8 +83,42 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
-#sound.play_sound("UI_press","None")
-#sound.play_sound("UI_hover","None")
+
+func _on_speed_x1_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		speed_x2.set_pressed_no_signal(false)
+		speed_x3.set_pressed_no_signal(false)
+		
+		speed_x1.disabled = true
+		speed_x2.disabled = false
+		speed_x3.disabled = false
+		
+		Engine.time_scale = 1
+
+
+func _on_speed_x2_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		speed_x1.set_pressed_no_signal(false)
+		speed_x3.set_pressed_no_signal(false)
+		
+		speed_x1.disabled = false
+		speed_x2.disabled = true
+		speed_x3.disabled = false
+		
+		Engine.time_scale = 2
+
+
+func _on_speed_x3_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		speed_x1.set_pressed_no_signal(false)
+		speed_x2.set_pressed_no_signal(false)
+		
+		speed_x1.disabled = false
+		speed_x2.disabled = false
+		speed_x3.disabled = true
+		
+		Engine.time_scale = 4
+
 
 func _on_start_pressed() -> void:
 	sound.play_sound("UI_press","None")

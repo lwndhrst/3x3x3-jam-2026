@@ -64,7 +64,16 @@
 [ext_resource type="Texture2D" uid="uid://dobsah0w2v8vv" path="res://Sprites/Combat/turn_indicator_1.png" id="49_kfv0p"]
 [ext_resource type="Texture2D" uid="uid://kuoqwykl426" path="res://Sprites/Enemies/HPBar/NormalUnder.png" id="51_idgu1"]
 [ext_resource type="PackedScene" uid="uid://c6nb785083ld0" path="res://Scenes/Menu/MainMenu.tscn" id="56_idgu1"]
+[ext_resource type="Texture2D" uid="uid://day4h7sx0uq4l" path="res://Sprites/Buttons/button_speed_x1_normal.png" id="61_847ph"]
 [ext_resource type="AudioStream" uid="uid://ckwttigy57jm4" path="res://Music/845153__glorytothemachine__unkown_entity-113bpm-melodic_data_stream-seamless-loop-glorytothemachine.mp3" id="62_qc3wo"]
+[ext_resource type="Texture2D" uid="uid://fdesljyx8j28" path="res://Sprites/Buttons/button_speed_x1_pressed.png" id="62_qt1lc"]
+[ext_resource type="Texture2D" uid="uid://bu745dtrwlpg2" path="res://Sprites/Buttons/button_speed_x1_hover.png" id="63_p4b3c"]
+[ext_resource type="Texture2D" uid="uid://bcwab0i72l8eh" path="res://Sprites/Buttons/button_speed_x2_normal.png" id="64_kj8ql"]
+[ext_resource type="Texture2D" uid="uid://b5scviqyrpshc" path="res://Sprites/Buttons/button_speed_x2_pressed.png" id="65_81nyx"]
+[ext_resource type="Texture2D" uid="uid://cdktu74mm4vhb" path="res://Sprites/Buttons/button_speed_x2_hover.png" id="66_ojhjq"]
+[ext_resource type="Texture2D" uid="uid://dr822xfgx7wdi" path="res://Sprites/Buttons/button_speed_x3_normal.png" id="67_tei1l"]
+[ext_resource type="Texture2D" uid="uid://b2v82mr175kjd" path="res://Sprites/Buttons/button_speed_x3_pressed.png" id="68_tchd1"]
+[ext_resource type="Texture2D" uid="uid://cn8wqu0n4twda" path="res://Sprites/Buttons/button_speed_x3_hover.png" id="69_arw1y"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_40ajd"]
 animations = [{
@@ -483,6 +492,40 @@ position = Vector2(160, 160)
 
 [node name="Map" parent="UI" unique_id=855184281 instance=ExtResource("13_bvd32")]
 visible = false
+
+[node name="SpeedButtons" type="Node2D" parent="UI" unique_id=1652905981]
+position = Vector2(496, 0)
+
+[node name="SpeedX1" type="TextureButton" parent="UI/SpeedButtons" unique_id=199465213]
+offset_right = 40.0
+offset_bottom = 40.0
+disabled = true
+toggle_mode = true
+button_pressed = true
+texture_normal = ExtResource("61_847ph")
+texture_pressed = ExtResource("62_qt1lc")
+texture_hover = ExtResource("63_p4b3c")
+texture_disabled = ExtResource("62_qt1lc")
+
+[node name="SpeedX2" type="TextureButton" parent="UI/SpeedButtons" unique_id=111242014]
+offset_left = 48.0
+offset_right = 96.0
+offset_bottom = 40.0
+toggle_mode = true
+texture_normal = ExtResource("64_kj8ql")
+texture_pressed = ExtResource("65_81nyx")
+texture_hover = ExtResource("66_ojhjq")
+texture_disabled = ExtResource("65_81nyx")
+
+[node name="SpeedX3" type="TextureButton" parent="UI/SpeedButtons" unique_id=917436090]
+offset_left = 96.0
+offset_right = 144.0
+offset_bottom = 40.0
+toggle_mode = true
+texture_normal = ExtResource("67_tei1l")
+texture_pressed = ExtResource("68_tchd1")
+texture_hover = ExtResource("69_arw1y")
+texture_disabled = ExtResource("68_tchd1")
 
 [node name="ColorRect" type="ColorRect" parent="UI" unique_id=776990532]
 z_index = -10
