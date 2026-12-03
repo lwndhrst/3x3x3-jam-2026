@@ -6,6 +6,7 @@ signal continue_signal
 @onready var sound: Node = $"../../Sound"
 @onready var items: Node = $Items
 @onready var new_items: Node2D = $NewItems
+@onready var heading: Sprite2D = $Heading
 
 
 const ITEM = preload("res://Scenes/Inventory/item.tscn")
@@ -33,7 +34,7 @@ func _generate_items(prev_stage_difficulty: String) -> void:
 		var item = ITEM.instantiate()
 		
 		new_items.add_child(item, true)
-		item.position = Vector2(i * 96 + 48, 48)
+		item.position = Vector2(i * 96 + 48, 128)
 		item.drag_signal.connect(_on_drag)
 		
 		item.randomize_type(prev_stage_difficulty)
@@ -46,6 +47,7 @@ func open(prev_stage_difficulty: String) -> void:
 		item.show()
 	
 	_generate_items(prev_stage_difficulty)
+	heading.show()
 
 
 func close() -> void:
@@ -118,13 +120,15 @@ func _process(_delta: float) -> void:
 
 func _on_drag(item: Node2D) -> void:
 	# mark previous item cells as free on drag start
-	if item.dragging and !item.is_new:
-		var prev_cell_coords = floor(to_local(item.global_position_before_drag + GRID_OFFSET) / CELL_SIZE)
-		for coords in item.occupied_coords:
-			var cell_coords = prev_cell_coords + coords
-			if !(cell_coords.x < 0 or cell_coords.x >= GRID_SIZE.x or cell_coords.y < 0 or cell_coords.y >= GRID_SIZE.y):
-				grid_occupation[_coords_to_array_index(prev_cell_coords + coords)] = false
-				sound.play_sound("UI_item_pickup","None")
+	if item.dragging:
+		sound.play_sound("UI_item_pickup","None")
+		
+		if !item.is_new:
+			var prev_cell_coords = floor(to_local(item.global_position_before_drag + GRID_OFFSET) / CELL_SIZE)
+			for coords in item.occupied_coords:
+				var cell_coords = prev_cell_coords + coords
+				if !(cell_coords.x < 0 or cell_coords.x >= GRID_SIZE.x or cell_coords.y < 0 or cell_coords.y >= GRID_SIZE.y):
+					grid_occupation[_coords_to_array_index(prev_cell_coords + coords)] = false
 	
 	# snap to grid on drag finish
 	elif !item.dragging:
@@ -132,7 +136,9 @@ func _on_drag(item: Node2D) -> void:
 		if !_validate_target_position(target_cell_coords, item.occupied_coords):
 			print("resetting item to original position")
 			item.global_position = item.global_position_before_drag
+			
 			sound.play_sound("UI_item_fail","None")
+			
 			# mark previous item cells as occupied if reset
 			var prev_cell_coords = floor(to_local(item.global_position_before_drag + GRID_OFFSET) / CELL_SIZE)
 			for coords in item.occupied_coords:
@@ -146,16 +152,19 @@ func _on_drag(item: Node2D) -> void:
 			item.is_new = false
 			new_items.remove_child(item)
 			items.add_child(item, true)
-			sound.play_sound("UI_item_success","None")
 			# remove other new items as the player is only allowed to pick one
 			for other_item in new_items.get_children():
 				new_items.remove_child(other_item)
 				other_item.queue_free()
-				
+			
+			heading.hide()
 		
 		item.global_position = target_cell_coords * CELL_SIZE + CELL_OFFSET + position - GRID_OFFSET
 		for coords in item.occupied_coords:
 			grid_occupation[_coords_to_array_index(target_cell_coords + coords)] = true
+		
+		# sound.play_sound("UI_item_succeed","None")
+		sound.play_sound("UI_item_pickup","None")
 		
 		_compute_symmetry_scores()
 		

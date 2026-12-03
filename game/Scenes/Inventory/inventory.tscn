@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://ds87dc320gh7d" path="res://Sprites/Buttons/button_continue_normal.png" id="3_evvmy"]
 [ext_resource type="Texture2D" uid="uid://cu637m8sfptu0" path="res://Sprites/Buttons/button_continue_pressed.png" id="4_s8uyb"]
 [ext_resource type="Texture2D" uid="uid://c6yi6b5n7dyys" path="res://Sprites/Buttons/button_continue_hover.png" id="5_nffyk"]
+[ext_resource type="Texture2D" uid="uid://b0nxbp641kbhd" path="res://Sprites/Inventory/heading_choose.png" id="6_s8uyb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ofg4"]
 size = Vector2(92, 28)
@@ -24,6 +25,10 @@ texture = ExtResource("2_de3ro")
 
 [node name="NewItems" type="Node2D" parent="." unique_id=2034922385]
 position = Vector2(160, -128)
+
+[node name="Heading" type="Sprite2D" parent="." unique_id=94495101]
+position = Vector2(304, -112)
+texture = ExtResource("6_s8uyb")
 
 [node name="ContinueButton" type="TextureButton" parent="." unique_id=2050630791]
 offset_left = 320.0

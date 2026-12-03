@@ -133,7 +133,6 @@ func _run_player_turn() -> void:
 		return
 	
 	if _player.is_alive:
-		await get_tree().create_timer(0.5).timeout
 		_run_enemy_turn()
 
 
@@ -145,6 +144,7 @@ func _run_enemy_turn() -> void:
 	#   check if player is still alive
 	#     yes: player turn
 	#     no:  game over
+	await get_tree().create_timer(0.5).timeout
 	
 	if _enemy_1.is_alive:
 		await get_tree().create_timer(0.5).timeout
@@ -167,4 +167,5 @@ func _run_enemy_turn() -> void:
 		_player.update_health(_enemy_3.damage)
 		await get_tree().create_timer(0.5).timeout
 	
-	_run_player_turn()
+	if _player.is_alive:
+		_run_player_turn()

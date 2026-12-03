@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://f7i184wxntxi"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_2ofg4"]
+font_color = Color(0.47843137, 0.9372549, 0.9254902, 1)
+
 [node name="GameOver" type="Node2D" unique_id=2093154912]
 
 [node name="Label" type="Label" parent="." unique_id=1936287235]
@@ -8,3 +11,4 @@ offset_top = 144.0
 offset_right = 354.0
 offset_bottom = 167.0
 text = "Deadge"
+label_settings = SubResource("LabelSettings_2ofg4")
