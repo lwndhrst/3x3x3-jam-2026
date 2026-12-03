@@ -5,6 +5,9 @@ extends Node
 @onready var inventory: Node2D = $UI/Inventory
 @onready var map: Node2D = $UI/Map
 @onready var world: Node2D = $World
+
+
+@onready var menu_main: Node2D = $UI/Menu/MainMenu
 @onready var menu_game_over: Node2D = $UI/Menu/GameOver
 
 
@@ -47,15 +50,21 @@ func _ready() -> void:
 	_enemy_2 = slot_enemy_2.get_child(0)
 	_enemy_3 = slot_enemy_3.get_child(0)
 	
-	# story.animation_finished.connect(_on_intro_cutscene_finished)
-	# story.show()
-	# story.play("default")
-	_on_intro_cutscene_finished()
+	menu_main.get_child(0).pressed.connect(_on_start_pressed)
+	menu_main.show()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
+
+
+func _on_start_pressed() -> void:
+	menu_main.hide()
+	
+	story.animation_finished.connect(_on_intro_cutscene_finished)
+	story.show()
+	story.play("default")
 
 
 func _on_intro_cutscene_finished() -> void:

@@ -55,6 +55,7 @@
 [ext_resource type="Texture2D" uid="uid://ccb37rqxjq1tv" path="res://Sprites/Story/End/Lose2.png" id="38_nlstl"]
 [ext_resource type="Texture2D" uid="uid://xrf104nwi3fm" path="res://Sprites/Story/End/SceneEnd1.png" id="39_321te"]
 [ext_resource type="Texture2D" uid="uid://cd6gqbtjqwnrq" path="res://Sprites/Story/End/SceneEnd2.png" id="40_e5e1t"]
+[ext_resource type="PackedScene" uid="uid://c6nb785083ld0" path="res://Scenes/Menu/MainMenu.tscn" id="53_nlstl"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_40ajd"]
 animations = [{
@@ -356,7 +357,10 @@ color = Color(0.07450981, 0.20392157, 0.2784314, 1)
 
 [node name="Menu" type="Node2D" parent="UI" unique_id=631048746]
 
-[node name="GameOver" parent="UI/Menu" unique_id=2093154912 instance=ExtResource("14_6sxxr")]
+[node name="MainMenu" parent="UI/Menu" unique_id=2093154912 instance=ExtResource("53_nlstl")]
+visible = false
+
+[node name="GameOver" parent="UI/Menu" unique_id=710067601 instance=ExtResource("14_6sxxr")]
 visible = false
 
 [node name="Sound" type="Node" parent="." unique_id=1863704103]
