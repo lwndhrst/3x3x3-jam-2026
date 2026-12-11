@@ -1,5 +1,8 @@
-# 3x3x3-jam-2026
+# 3x3x3 Jam 2026
 
-- art theme: asymmetrical
-- gameplay theme: only one life
-- random theme: rule of three
+[ANTI-ASYMMETRY](https://lwndhrst.itch.io/anti-asymmetry)
+
+## Themes
+- Art: Asymmetrical
+- Gameplay: Only one life
+- Random: Rule of three
