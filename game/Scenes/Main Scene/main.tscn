@@ -348,7 +348,6 @@ metadata/_edit_vertical_guides_ = [100.0, 540.0]
 visible = false
 position = Vector2(317, 161)
 sprite_frames = SubResource("SpriteFrames_40ajd")
-autoplay = "default"
 
 [node name="SkipButton" type="TextureButton" parent="Story" unique_id=278008446]
 offset_left = 160.0
